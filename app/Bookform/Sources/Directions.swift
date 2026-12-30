@@ -159,7 +159,7 @@ struct DirectionPicker: View {
         .padding(.horizontal, 20)
         .padding(.top, 24)
         .presentationDetents([.height(320)])
-        .presentationDragIndicator(.visible)
+        .presentationDragIndicator(.hidden)
         .presentationCornerRadius(24)
     }
 

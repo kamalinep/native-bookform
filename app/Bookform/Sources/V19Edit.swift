@@ -276,9 +276,7 @@ private struct EditSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 0) {
-                Capsule().fill(Color(hex: 0xD9DCE1)).frame(width: 36, height: 4)
-                    .padding(.top, 8)
-                    .accessibilityHidden(true)
+                Color.clear.frame(height: 12)
                 Text(draft.title).font(.sauce(size: 18, weight: .bold)).foregroundStyle(V19.heading)
                     .frame(maxWidth: .infinity, minHeight: 22, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)

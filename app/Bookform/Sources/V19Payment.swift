@@ -106,7 +106,7 @@ struct V19Payment: View {
             case .guarantee:
                 AmberGuaranteeSheet()
                     .presentationDetents([.height(460)])
-                    .presentationDragIndicator(.visible)
+                    .presentationDragIndicator(.hidden)
                     .presentationCornerRadius(24)
                     .presentationBackground(Color.white)
             }

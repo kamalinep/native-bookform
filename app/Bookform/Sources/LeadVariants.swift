@@ -180,9 +180,6 @@ struct SinglePageLead: View {
                     }
             }
         }
-        .overlay(alignment: .top) {
-            if saves { Capsule().fill(Color(hex: 0xD9DCE1)).frame(width: 36, height: 4).padding(.top, 8).accessibilityHidden(true) }
-        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             confirmBar.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { footerHeight = $0 }
         }
@@ -193,7 +190,7 @@ struct SinglePageLead: View {
         .sheet(isPresented: $showGuarantee) {
             AmberGuaranteeSheet()
                 .presentationDetents([.height(460)])
-                .presentationDragIndicator(.visible)
+                .presentationDragIndicator(.hidden)
                 .presentationCornerRadius(24)
                 .presentationBackground(Color.white)
         }

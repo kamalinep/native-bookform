@@ -106,7 +106,7 @@ extension View {
     /// The same for a system sheet. It can't draw outside itself, so the cross rides in the space the sheet lies in.
     func crossOnSystemSheet(close: @escaping () -> Void) -> some View {
         background { CrossRider(close: close).frame(width: 0, height: 0).accessibilityHidden(true) }
-            .presentationDragIndicator(.visible)
+            .presentationDragIndicator(.hidden)
             .presentationBackground(Color.white)
     }
 }

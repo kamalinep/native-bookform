@@ -56,13 +56,20 @@
 .eb .go span{position:relative}
 .eb .go.dis{cursor:default;transform:none}
 .eb .go.dis:before{opacity:1}
-/* ---- the number in a box of its own */
-.fd.mb,.fd.mb.bad{background:none;box-shadow:none}
-.mb:before{content:'';position:absolute;inset:0 0 0 120px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--fd);transition:box-shadow .24s ease-out}
-.mb.bad:before{box-shadow:inset 0 0 0 1px #D9776E}
-.mb .c1{position:absolute;left:0;top:0;width:104px;height:56px;padding:0 10px 0 12px;border:1px solid var(--fd);border-radius:12px;background:#fff}
-.mb .lb,.mb .vl{left:136px}
-.mb .er{left:120px;max-width:calc(100% - 120px)}
+/* ---- title and name in one box, like code and number: a short thin line between the two */
+.tw.nr{position:relative;gap:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--fd);transition:box-shadow .24s ease-out,margin .26s var(--k)}
+.tw.nr:after{content:'';position:absolute;left:104px;top:16px;width:1px;height:24px;background:var(--ln)}
+.tw.nr .fd.b1,.tw.nr .fd.b1.bad{margin:0;background:none;box-shadow:none}
+.tw.nr .b1 .lb:before{display:none}
+/* like the number: once something is in it, only the answer stays */
+.tw.nr .b1.up .lb{opacity:0;transform:none;transition:none}
+.tw.nr .fd+.fd .vl{left:12px}
+.tw.nr .fd+.fd .lb{left:-4px}
+.tw.nr:has(.bad){box-shadow:inset 0 0 0 1px #D9776E;margin-bottom:20px}
+.tw.nr .er{white-space:nowrap}
+.tw.nr .fd+.fd .er{left:12px}
+.tw.nr .bad+.bad .er{display:none}
+.tw.nr .fd+.fd.you .er{left:-104px;width:calc(100% + 104px);white-space:normal}
 .two{place-items:center}
 /* ---- the passport button */
 .sc{display:block;height:52px;background:#fff;box-shadow:inset 0 0 0 1px #DDE1E6;transition:transform .2s cubic-bezier(.32,.72,.24,1)}
@@ -111,3 +118,5 @@
 .gu:after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(60,42,16,.12)}
 .gu svg{display:block;width:94px;height:32px}
 .gu p{margin-top:12px;font-weight:500;color:#5B4A33;white-space:nowrap}
+/* ---- no grey handle on the sheets any more; its room stays, so nothing moves */
+.gb,.eh .gb{background:none}

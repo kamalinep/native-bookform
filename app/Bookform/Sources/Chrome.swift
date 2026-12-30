@@ -487,7 +487,7 @@ struct PriceSheet: View {
         .presentationDetents([.height(340)])
         // Solid, so the pink button behind never shows through.
         .presentationBackground(Color.white)
-        .presentationDragIndicator(.visible)
+        .presentationDragIndicator(.hidden)
     }
 
     func row(_ title: String, _ value: String, note: String, bold: Bool) -> some View {

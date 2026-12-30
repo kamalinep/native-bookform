@@ -447,9 +447,6 @@ struct RisingSheet<Content: View>: View {
                     .padding(.bottom, -60)
                     .ignoresSafeArea(edges: .bottom)
             }
-            .overlay(alignment: .top) {
-                Capsule().fill(Color(hex: 0xD1D5DB)).frame(width: 36, height: 4).padding(.top, 8).accessibilityHidden(true)
-            }
             .contentShape(Rectangle())
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
             .crossAbove(close: close)

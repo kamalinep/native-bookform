@@ -1048,9 +1048,6 @@ struct V19RoomOverlays: View {
         content()
             .frame(width: UIScreen.main.bounds.width, height: height, alignment: .top)
             .background { Color.white.padding(.bottom, -120) }
-            .overlay(alignment: .top) {
-                Capsule().fill(Color(hex: 0xD1D5DB)).frame(width: 36, height: 4).padding(.top, 8).accessibilityHidden(true)
-            }
             .mask {
                 UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous).padding(.bottom, -120)
             }

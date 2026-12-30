@@ -60,10 +60,10 @@ nd("ph.clientHeight-52);if(now)","ph.clientHeight-ROOM());if(now)")
 nd("const fit=(now)=>{","const ROOM=()=>64+Math.max(16,$('.tp').offsetHeight-76);\nconst fit=(now)=>{")
 nd("Math.max(0,top-52)","Math.max(0,top-ROOM())")
 # ---- the number in a box of its own: the line goes round the box they are in
-nd("b=[...spot(id),n.offsetWidth,id==='lq'?96:n.offsetHeight]","b=(([x,y],w,h)=>!FD[id].m?[x,y,w,h]:ccf===id?[x,y,104,h]:[x+CLW,y,w-CLW,h])(spot(id),n.offsetWidth,id==='lq'?96:n.offsetHeight)")
+# code and number are one box again: the line goes round the whole box
+nd("b=[...spot(id),n.offsetWidth,id==='lq'?96:n.offsetHeight]","b=(o=>[...spot(o?o.firstElementChild.dataset.f:id),(o||n).offsetWidth,id==='lq'?96:n.offsetHeight])(n.closest('.nr'))")
 nd("const shut=()=>{const was=over;over='';","const shut=()=>{const was=over;over='';ccf=null;")
-nd("el[id].style.setProperty('--cl',116+Math.max(0,DIAL[o].length-3)*10+'px');};","upd();};")
-nd("el[id].style.removeProperty('--cl');","")
+nd("*10+'px');};","*10+'px');upd();};")
 # ---- a finished part, changed in its sheet: "Update" wakes up only when something is different
 nd('data-save><span class="y">Save</span>','data-save><span class="y">Update</span>')
 nd("const es=$('.es')","""const SVB=$('[data-save]'),dirty=()=>{const k=eq,w=was0;return k>=0&&!!w&&(Object.keys(FD).some(id=>FD[id].s===k&&((V[id]||'')!==(w.V[id]||'')||(FD[id].m&&(CC[id]||'India')!==(w.CC[id]||'India'))))||(k===1&&$$('.gn s').findIndex(e=>e.classList.contains('y'))!==w.gen)||(k===2&&med!==w.med)||(k===4&&who!==w.who));};

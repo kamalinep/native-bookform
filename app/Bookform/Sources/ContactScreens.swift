@@ -914,17 +914,18 @@ struct TitleNameBox<F: Hashable>: View {
 
     var body: some View { if final { boxes } else { joined } }
 
-    /// Newest version: Title and name each in their own box, side by side like First name and Last name.
+    /// Newest version: title and name in one box, exactly like the country code and the number. Once filled in, only the answers
+    /// stay, with nothing above them.
     var boxes: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 16) {
-                V19Single(error: titleError, says: false) { titleButton }.frame(width: 104).marked(titleKey ?? "")
-                V19Single(error: error, says: false) { nameField }
+            V19Pair(wrong: titleError != nil || error != nil) {
+                titleButton.marked(titleKey ?? "")
+            } right: {
+                nameField
             }
-            .fixedSize(horizontal: false, vertical: true)
-            // Both empty: said once, from the left edge. Only the name: right under the name.
-            V19ErrorLine(text: error != nil && error != titleError ? error : titleError)
-                .padding(.leading, error != nil && error != titleError ? 120 : 0)
+            // Both empty: said once, from the left edge. Only the name: right under the name, unless it is the one long sentence.
+            V19ErrorLine(text: titleError ?? error)
+                .padding(.leading, titleError == nil && error != nil && error != LiveRules.yourself ? V19Pair<EmptyView, EmptyView>.text : 0)
         }
     }
 
@@ -941,16 +942,10 @@ struct TitleNameBox<F: Hashable>: View {
                 } label: {
                     HStack(spacing: 6) {
                         if final {
-                            // The name is on the border of its box, only the answer is in here.
-                            ZStack(alignment: .leading) {
-                                Color.clear.frame(height: 20)
-                                if !title.isEmpty {
-                                    Text(title).font(.sauce(size: 16)).foregroundStyle(V19.ink).lineLimit(1)
-                                        .id(title)
-                                        .transition(EdgeName.answer)
-                                }
-                            }
-                            .edgeName("Title", up: !title.isEmpty, ringed: titleRinged, in: true)
+                            // "Title" holds the place until one is picked, the way the number's name does.
+                            Text(title.isEmpty ? "Title" : title).font(.sauce(size: 16))
+                                .foregroundStyle(title.isEmpty ? V19.grey : V19.ink).lineLimit(1)
+                                .frame(height: 20)
                         } else if onePage && title.isEmpty {
                             Text("Title").font(.sauce(size: 16)).foregroundStyle(V19.grey)
                         } else {

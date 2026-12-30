@@ -8,3 +8,6 @@ build/
 *.key
 *.p12
 *.mobileprovision
+
+# pages with screenshots of other companies apps
+*mobbin*

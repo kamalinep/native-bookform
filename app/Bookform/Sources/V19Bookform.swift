@@ -1966,8 +1966,7 @@ struct V19RoomSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Capsule().fill(Color(hex: 0xD9DCE1)).frame(width: 36, height: 4)
-                .padding(.top, 8)
+            Color.clear.frame(height: 12)
             V19RoomPicker(photo: 104, pick: pick)
                 .padding(.horizontal, 24)
                 .padding(.top, 20)
@@ -2844,6 +2843,12 @@ extension View {
             spot = s
         }
     }
+    /// A box with two answers in it: the outline goes round all of it, not round the one they are in.
+    func v19RingWhole() -> some View {
+        transformAnchorPreference(key: V19RingKey.self, value: .bounds) { spot, box in
+            if spot?.box != nil { spot = V19Spot(box: box) }
+        }
+    }
 }
 
 /// Where the outline goes, in the page's own measure.
@@ -2970,25 +2975,47 @@ struct V19Single<Content: View>: View {
     }
 }
 
-/// A mobile number: the country code and the number in a box each, side by side like Title and the name. Only the number turns red, and
-/// what is wrong with it is said under the number.
+/// Two answers that belong together in one box: something short to pick on the left, a thin line, what they type on the right.
+/// The dark outline goes round the whole box, whichever of the two they are in, and so does the red one.
+struct V19Pair<Left: View, Right: View>: View {
+    var wrong = false
+    @ViewBuilder let left: () -> Left
+    @ViewBuilder let right: () -> Right
+    static var pick: CGFloat { 104 }
+    /// Where the right answer starts.
+    static var text: CGFloat { 116 }
+    var body: some View {
+        V19Card(soft: true, bare: true) {
+            HStack(spacing: 0) {
+                left().frame(width: Self.pick)
+                // A field starts 16 in; here it stands 12 from the line.
+                right().padding(.leading, Self.text - Self.pick - 16)
+            }
+            .overlay(alignment: .leading) {
+                Rectangle().fill(V19.softLine).frame(width: 1, height: 24).offset(x: Self.pick).allowsHitTesting(false)
+            }
+        }
+        .environment(\.v19Edge, false)
+        .edgeFrame(wrong: wrong)
+        .v19RingWhole()
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// A mobile number: the country code and the number in one box. What is wrong with it is said under the box.
 struct V19PhoneRow<Number: View>: View {
     let country: Country
     var error: String? = nil
     let pick: () -> Void
     @ViewBuilder let number: () -> Number
-    static var code: CGFloat { 104 }
-    static var gap: CGFloat { 16 }
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: Self.gap) {
-                V19Single(says: false) { DialButton(country: country, boxed: true, action: pick) }
-                    .frame(width: Self.code)
-                    .marked("")
-                V19Single(error: error, says: false, content: number)
+            V19Pair(wrong: error != nil) {
+                DialButton(country: country, boxed: true, action: pick).marked("")
+            } right: {
+                number()
             }
-            .fixedSize(horizontal: false, vertical: true)
-            V19ErrorLine(text: error).padding(.leading, Self.code + Self.gap)
+            V19ErrorLine(text: error)
         }
     }
 }

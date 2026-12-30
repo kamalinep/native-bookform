@@ -120,7 +120,7 @@ struct TermsSheet: View {
         .presentationDetents([.height(360)])
         // Solid, so the pink button behind never shows through.
         .presentationBackground(Color.white)
-        .presentationDragIndicator(.visible)
+        .presentationDragIndicator(.hidden)
     }
 
     func point(_ icon: String, _ text: String) -> some View {

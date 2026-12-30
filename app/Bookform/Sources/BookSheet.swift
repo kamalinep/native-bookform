@@ -289,7 +289,7 @@ struct EditStaySheet: View {
         }
         .environment(\.v10Look, true)
         .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
+        .presentationDragIndicator(.hidden)
         .onAppear {
             roomID = rooms.first { $0.name == booking.room }?.id ?? rooms[0].id
             weeks = booking.weeks
