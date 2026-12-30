@@ -1,0 +1,31 @@
+name: Bookform
+options:
+  bundleIdPrefix: com.amber.prototype
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    # Free personal team from Xcode → Settings → Accounts. Apps it signs open for 7 days.
+    DEVELOPMENT_TEAM: L7G4U5VMU7
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Bookform:
+    type: application
+    platform: iOS
+    sources: [Bookform]
+    settings:
+      base:
+        # Bundle IDs are global across Apple, so this one carries the team ID to stay unique.
+        PRODUCT_BUNDLE_IDENTIFIER: com.amber.prototype.bookform.l7g4u5
+        GENERATE_INFOPLIST_FILE: "YES"
+        INFOPLIST_KEY_CFBundleDisplayName: "Bookform"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleDefault
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_STRICT_CONCURRENCY: minimal

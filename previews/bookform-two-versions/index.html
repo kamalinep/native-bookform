@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amber bookform, two versions</title>
+<meta name="claude:search" content="Clickable prototype of Amber's new mobile bookform in two versions: Step by step and One long page. Goes from the property page and enquiry form through choosing a room, the application form, Check your details and the payment gateway to the processing page. All names, prices and dates in it are samples.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- online only -->
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="css/form.css">
+<link rel="stylesheet" href="css/done.css">
+<link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+<header>
+  <div><h1>Amber bookform</h1><p>Nothing is sent or saved</p></div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-tab="0">Step by step</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="1">One long page</button>
+  </div>
+  <button type="button" class="again" data-again>Start again</button>
+</header>
+<main>
+  <div class="device">
+    <i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+    <div class="screen">
+      <div class="phone on" data-mode="steps"></div>
+      <div class="phone" data-mode="long"></div>
+      <i class="isl"></i><i class="home"></i>
+    </div>
+  </div>
+</main>
+<div class="flo out">
+  <button type="button" class="tab" aria-label="Switch version" aria-expanded="false"><i>⇄</i><span>Step by step</span></button>
+  <div class="list" role="dialog" aria-label="Switch version">
+    <small>Switch version</small>
+    <button type="button" data-tab="0">Step by step</button>
+    <button type="button" data-tab="1">One long page</button>
+    <button type="button" data-again>Start again</button>
+  </div>
+</div>
+<script src="js/icons.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/done.js"></script>
+<script src="js/form.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

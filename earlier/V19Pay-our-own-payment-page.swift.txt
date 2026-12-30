@@ -1,0 +1,323 @@
+import SwiftUI
+
+// MARK: - Payment (Figma "8 · Payment")
+
+/// The last page. It takes its turn after Check your details: the back arrow stays where it is, the title changes in
+/// place, the page settles in from the side and the Pay bar comes up with the number keys.
+/// Each full field hands over to the next. Nothing typed here is saved or sent anywhere: Pay only plays the next screens.
+struct V19PayPage: View {
+    enum F: Hashable { case card, expiry, cvc }
+    let safeTop: CGFloat
+    @Binding var showTerms: Bool
+    @Environment(Nav.self) var nav
+    @Environment(Booking.self) var booking
+    @Environment(V19Bar.self) var bar
+    @FocusState private var focus: F?
+    @State private var countries = false
+    /// The outline fades in on the field once the page has settled.
+    @State private var landed = false
+    /// The field they were in when they went to look at the offers.
+    @State private var kept: F?
+
+    private var on: Bool { bar.paying }
+    private var mark: CardMark? { CardMark.of(booking.cardNumber) }
+    private var screen: CGFloat { UIScreen.main.bounds.height }
+    /// The smallest phones have no room for the last line above the keys.
+    private var small: Bool { screen < 700 }
+    private static let barHeight: CGFloat = 102
+
+    /// Figma's spacing is 24 above, 36 before the offer and 16 below it. A real iPhone's number keys are taller than the
+    /// drawn ones, so where that doesn't fit, the three shrink together until the whole offer shows above the Pay button.
+    /// It never depends on whether the keys are up, so nothing shifts when they come and go.
+    private var space: (top: CGFloat, gap: CGFloat, end: CGFloat, foot: CGFloat) {
+        let keys: CGFloat = V19.safeBottom > 0 ? 302 : 216
+        let used = safeTop + 68 + 231 + 72 + keys
+        guard screen - used - 102 < 76 else { return (24, 36, 16, 16) }
+        // The offer keeps the most room, so it still reads as its own part.
+        let left = max(26, screen - used - (small ? 68 : 94))
+        func even(_ v: CGFloat) -> CGFloat { (v / 2).rounded(.down) * 2 }
+        let gap = min(36, even(left * 0.62)), end = min(16, even(left * 0.22))
+        return (min(24, even(left - gap - end)), gap, end, 8)
+    }
+
+    var body: some View {
+        let space = space
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: space.gap) {
+                    card
+                    V19YourOffer(openAll: openOffers)
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, space.top)
+                .padding(.bottom, space.end)
+            }
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
+            .geometryGroup()
+            .modifier(V19Turn(on: on, side: 1))
+            payBar
+        }
+        // The top bar belongs to the page under this one, so its arrow never moves.
+        .padding(.top, safeTop + 68)
+        .environment(\.v19OnePage, true)
+        .environment(\.v19RowHeight, 56)
+        .environment(\.inBookSheet, true)
+        // The page and the keys come up as one.
+        .onChange(of: bar.loadingKeys) { _, loading in if loading { kept = nil; focus = next } }
+        .onChange(of: bar.paying) { _, up in if !up { focus = nil; kept = nil } }
+        // Closing the offers brings them back to the field they were in.
+        .onChange(of: bar.sheet) { old, now in
+            guard on, old == .offers, now == nil, focus == nil, let field = kept else { return }
+            kept = nil
+            focus = field
+        }
+        .task(id: bar.paying) {
+            let up = bar.paying
+            try? await Task.sleep(for: .seconds(up ? 0.3 : 0.2))
+            if !Task.isCancelled { landed = up }
+        }
+        // A number pad has no Return key, so a full field hands over to the next one.
+        // The last one keeps the keys up: Pay is right above them, so nothing moves under their thumb.
+        .onChange(of: booking.cardNumber) { _, n in if focus == .card, n.count == (mark?.digits ?? 16) { focus = .expiry } }
+        .onChange(of: booking.cardExpiry) { _, n in if focus == .expiry, n.count == 4 { focus = .cvc } }
+        .sheet(isPresented: $countries) {
+            OptionSheet(title: "Country/Territory", options: Countries.names, selection: booking.binding(\.cardCountry), searchable: true, flags: true)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityHidden(!on || bar.sheet != nil)
+    }
+
+    /// The first field that still needs something. Coming back to a finished card brings up no keys.
+    private var next: F? {
+        if booking.cardNumber.count < (mark?.digits ?? 16) { return .card }
+        if booking.cardExpiry.count < 4 { return .expiry }
+        return booking.cardCvc.count < (mark?.code ?? 3) ? .cvc : nil
+    }
+
+    private func openOffers() {
+        Haptics.tap()
+        kept = focus
+        focus = nil
+        bar.rise(.offers)
+    }
+
+    /// The door opens over this page, so nothing else is seen in between.
+    private func pay() {
+        Haptics.tap()
+        focus = nil
+        nav.goSheet(8)
+    }
+
+    // MARK: Card
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "lock").font(.system(size: 13, weight: .semibold)).foregroundStyle(V19.okGreen).frame(width: 16)
+                    .accessibilityHidden(true)
+                Text("Secure, fast checkout with Link").font(.sauce(size: 14, weight: .semibold)).foregroundStyle(V19.ink)
+            }
+            .frame(height: Sauce.line(14))
+            fields
+            saveTick
+        }
+    }
+
+    private var fields: some View {
+        VStack(spacing: 0) {
+            FieldBox(label: "Card number", placeholder: "1234 1234 1234 1234", text: booking.cardText, focus: $focus, id: .card,
+                     keyboard: .numberPad, caps: .never, autocorrect: false,
+                     trailing: AnyView(V19CardLogos(found: mark, plays: on && bar.sheet == nil).padding(.trailing, 6)))
+            V19Hairline()
+            HStack(spacing: 0) {
+                FieldBox(label: "Expiry date", placeholder: "MM / YY", text: booking.expiryText, focus: $focus, id: .expiry,
+                         keyboard: .numberPad, caps: .never, autocorrect: false)
+                V19Hairline(vertical: true)
+                FieldBox(label: "Security code", placeholder: "CVC", text: booking.cvcText, focus: $focus, id: .cvc,
+                         keyboard: .numberPad, caps: .never, autocorrect: false,
+                         trailing: AnyView(Image(systemName: "creditcard").font(.system(size: 15)).foregroundStyle(V19.grey).padding(.trailing, 6)))
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            V19Hairline()
+            PickerBox(label: "Country/Territory", value: Countries.flagged(booking.cardCountry), oneLine: true) { focus = nil; countries = true }
+        }
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(V19.softBorder, lineWidth: 1))
+        .modifier(V19RingLayer(on: landed))
+    }
+
+    private var saveTick: some View {
+        Button {
+            Haptics.tap()
+            withAnimation(.smooth(duration: 0.25)) { booking.saveInfo.toggle() }
+        } label: {
+            HStack(spacing: 12) {
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .strokeBorder(booking.saveInfo ? V19.ink : V19.muted, lineWidth: 1.5)
+                    .frame(width: 20, height: 20)
+                    .overlay {
+                        Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(V19.ink)
+                            .scaleEffect(booking.saveInfo ? 1 : 0.4)
+                            .opacity(booking.saveInfo ? 1 : 0)
+                    }
+                HStack(spacing: 4) {
+                    Text("Save my info for faster checkout").font(.sauce(size: 14)).foregroundStyle(V19.value)
+                    Text("(Optional)").font(.sauce(size: 12)).foregroundStyle(V19.grey)
+                }
+                .lineLimit(1).minimumScaleFactor(0.85)
+                Spacer(minLength: 0)
+            }
+            .frame(height: 20)
+            .contentShape(Rectangle().inset(by: -8))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(booking.saveInfo ? .isSelected : [])
+    }
+
+    // MARK: Pay
+
+    /// Sits right on top of the keys and travels with them, up and down.
+    private var payBar: some View {
+        VStack(spacing: 12) {
+            Button(action: pay) {
+                Text("Pay \(booking.dueToday)").font(.sauce(size: 16, weight: .semibold)).monospacedDigit().foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 48)
+                    .background(V19.cta, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            }
+            .buttonStyle(PressStyle())
+            if !(small && focus != nil) {
+                Button { Haptics.tap(); focus = nil; showTerms = true } label: {
+                    Text("By continuing, you agree to our \(Text("terms and conditions").underline())")
+                        .font(.sauce(size: 12)).foregroundStyle(V19.grey)
+                        .lineLimit(1).minimumScaleFactor(0.85)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: Sauce.line(12))
+                        .contentShape(Rectangle().inset(by: -8))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 12)
+        .padding(.bottom, space.foot)
+        .background {
+            Rectangle().fill(Color.white)
+                .padding(.bottom, -60)
+                .modifier(V19BarShadow())
+                .ignoresSafeArea(edges: .bottom)
+        }
+        // Fully hidden once it's down, so it never shows through a keyboard on another step.
+        .opacity(on ? 1 : 0)
+        .animation(on ? .linear(duration: 0.01) : .linear(duration: 0.01).delay(0.6), value: on)
+        .geometryGroup()
+        .offset(y: on ? 0 : Self.barHeight + V19.safeBottom + 8)
+        .animation(RoomMotion.card, value: on)
+        .allowsHitTesting(on)
+    }
+}
+
+// MARK: - Your offer
+
+/// The offer on this booking, in its own box. Remove takes it off and gives a few seconds to change their mind.
+/// Everything changes in place, so the page never moves.
+struct V19YourOffer: View {
+    let openAll: () -> Void
+    @Environment(V19Bar.self) var bar
+    /// Just taken off, and still there to put back.
+    @State private var removed: V19Deal?
+    @State private var forget: Task<Void, Never>?
+
+    private var title: String {
+        if let d = bar.offer { return d.short }
+        return removed == nil ? "No offer applied" : "Offer removed"
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Button(action: openAll) {
+                HStack(spacing: 12) {
+                    picture
+                    VStack(alignment: .leading, spacing: 2) {
+                        ZStack(alignment: .leading) {
+                            Text(title).font(.sauce(size: 14, weight: .medium)).foregroundStyle(V19.ink)
+                                .lineLimit(1).minimumScaleFactor(0.85)
+                                .id(title)
+                                .transition(PickerBox.swap)
+                        }
+                        .frame(height: Sauce.line(14))
+                        HStack(spacing: 7) {
+                            Text("View all offers").font(.sauce(size: 12)).foregroundStyle(V19.grey)
+                            Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).foregroundStyle(V19.grey)
+                        }
+                        .frame(height: 16)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .frame(height: 72)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(QuietPress())
+            .accessibilityLabel("\(title). View all offers")
+            ZStack(alignment: .trailing) {
+                word("Remove", Color(hex: 0xE63B63), on: bar.offer != nil, action: remove)
+                word("Undo", V19.ink, on: bar.offer == nil && removed != nil, action: undo)
+            }
+        }
+        .padding(.horizontal, 16)
+        .frame(height: 72)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(V19.softBorder, lineWidth: 1).allowsHitTesting(false))
+        // Another offer was put on from the offers page.
+        .onChange(of: bar.offer) { _, d in if d != nil { forget?.cancel(); removed = nil } }
+        .onChange(of: bar.paying) { _, up in if !up { forget?.cancel(); removed = nil } }
+    }
+
+    private var picture: some View {
+        RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color(hex: 0xF6F7F9))
+            .frame(width: 40, height: 40)
+            .overlay {
+                Image(systemName: "tag").font(.system(size: 16, weight: .medium)).foregroundStyle(V19.value)
+                    .opacity(bar.offer == nil ? 1 : 0)
+            }
+            .overlay {
+                if let d = bar.offer { V19DealPicture(deal: d, size: 40).transition(PickerBox.swap) }
+            }
+            .accessibilityHidden(true)
+    }
+
+    /// Plain words, no button shape.
+    private func word(_ text: String, _ color: Color, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(text).font(.sauce(size: 14, weight: .semibold)).foregroundStyle(color).fixedSize()
+                .frame(height: 48)
+                .contentShape(Rectangle().inset(by: -8))
+        }
+        .buttonStyle(QuietPress())
+        .opacity(on ? 1 : 0)
+        .animation(on ? .easeOut(duration: 0.2).delay(0.09) : .easeOut(duration: 0.09), value: on)
+        .allowsHitTesting(on)
+        .accessibilityHidden(!on)
+    }
+
+    private func remove() {
+        guard let d = bar.offer else { return }
+        Haptics.tap()
+        withAnimation(.easeOut(duration: 0.2)) { removed = d; bar.offer = nil }
+        AccessibilityNotification.Announcement("Offer removed").post()
+        forget?.cancel()
+        forget = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { withAnimation(.easeOut(duration: 0.2)) { removed = nil } }
+        }
+    }
+
+    private func undo() {
+        guard let d = removed else { return }
+        Haptics.tap()
+        forget?.cancel()
+        withAnimation(.easeOut(duration: 0.2)) { bar.offer = d; removed = nil }
+    }
+}

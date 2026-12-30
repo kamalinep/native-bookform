@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquire Now · live today (working copy)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EBEBEE;font-family:-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 24px 56px}
+.stage{display:flex;gap:48px;align-items:flex-start;justify-content:center}
+.phone{width:375px;height:812px;flex:none;background:#fff;border-radius:44px;overflow:hidden;overflow:clip;position:relative;box-shadow:0 0 0 10px #1c1c1e,0 30px 60px rgba(0,0,0,.18);display:flex;flex-direction:column;color:#555}
+.status{height:47px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 38px;color:#000;font-size:16px;font-weight:600}
+.status .ic{display:flex;gap:6px;align-items:center}
+.head{flex:none;position:relative;padding:16px;font-size:18px;font-weight:600;line-height:25.2px;color:#000;background:#fff}
+.head .x{position:absolute;right:16px;top:21px;width:16px;height:16px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:28px 16px 150px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.card{display:flex;gap:24px;align-items:center;border:1px solid #e5e7eb;border-radius:8px;padding:12px;background:#fff}
+.card .im{width:120px;height:83px;flex:none;border-radius:6px;background:#ddd center/cover no-repeat}
+.card .tx{font-size:14px;line-height:21.7px;min-width:0}
+.card .n{font-weight:500;color:#111928}
+.card .l{color:#6b7280}
+.card .p{color:#6b7280}.card .p b{color:#111928;font-weight:600}
+.fields{margin-top:39px;display:flex;flex-direction:column;gap:24px}
+.fc{position:relative}
+.in{appearance:none;-webkit-appearance:none;display:block;width:100%;height:50px;border:1px solid #ced4da;border-radius:8px;background:#fff;padding:0 16px;font:inherit;font-size:14px;color:#111928;outline:none;transition:border-color 100ms ease}
+.in:focus{border-color:#111927}
+textarea.in{height:92px;padding:14px 16px 16px;line-height:20px;resize:none;overflow:auto}
+.lb{position:absolute;top:15px;left:16px;z-index:7;font-size:14px;font-weight:500;line-height:19.6px;color:#6b7280;pointer-events:none;width:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:300ms}
+.lb .rq{color:#fa5252;margin-left:2px}
+.fc.ta .lb{top:14px}
+.fc.on .lb{top:-14px;font-size:12px;line-height:16.8px;background:#fff;padding:4px;width:auto;max-width:calc(100% - 16px)}
+.fc.err .in{border-color:#fa5252;color:#fa5252}
+.fc.err .lb{color:#fa5252}
+.row{display:flex;gap:20px;height:50px}
+.row .code{flex:0 0 30%;position:relative}
+.row .mob{flex:1}
+.code .in{padding-right:32px}
+.code .ri{position:absolute;right:10px;top:17px;width:15px;height:15px;color:#868e96;cursor:pointer;display:grid;place-items:center;z-index:8}
+.opts{position:absolute;top:54px;left:0;width:200px;height:200px;overflow:auto;padding:4px;background:#fff;border:1px solid #e9ecef;border-radius:8px;box-shadow:rgba(0,0,0,.1) 0 1px 3px,rgba(0,0,0,.1) 0 1px 2px -1px;z-index:11;scrollbar-width:none;display:none}
+.opts::-webkit-scrollbar{display:none}
+.opts.show{display:block}
+.opts.none{height:45px;padding:10px 4px;color:#868e96;font-size:16px;line-height:25px;text-align:center}
+.opt{border-radius:8px;color:#111928;cursor:pointer;display:flex;flex-direction:column;font-size:16px;line-height:22.4px;padding:8px 12px}
+.opt .d{font-size:12px;line-height:16.8px;opacity:.65}
+.opt:hover,.opt.sel{background:#f3faf7;color:#0e9f6e;font-weight:500}
+.cnt{display:flex;justify-content:flex-end;margin:8px;color:#6b7280;font-size:12px;line-height:18px;letter-spacing:.048px}
+.ta-wrap .cnt{margin-bottom:0}
+.comm{margin-top:20px;border:1px solid #d1d5db;border-radius:8px}
+.comm p{margin:0;padding:16px;font-size:14px;line-height:17.5px;color:#6b7280;border-bottom:1px solid #d1d5db}
+.cg{display:flex}
+.co{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 12px;border-right:1px solid #d1d5db;cursor:pointer;user-select:none}
+.co:last-child{border-right:0}
+.co input{width:16px;height:16px;margin:0;cursor:pointer}
+.co span{font-size:14px;line-height:19.6px;color:#111928;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:16px;box-shadow:rgba(0,0,0,.24) 0 3px 8px;z-index:8}
+.terms{font-size:12px;line-height:1.55;color:#6b7280;margin-bottom:12px}
+.terms a{color:#111928;font-weight:700;text-decoration:underline;cursor:pointer}
+.sub{width:100%;height:48px;border:1px solid transparent;border-radius:8px;color:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;background:linear-gradient(45deg,#e53863 0%,#ff5779 50%,#e53863 100%);position:relative;overflow:hidden}
+.sub .fill{position:absolute;inset:0;background:#e4003b;transform:translateX(-100%);transition:none}
+.sub.go .fill{transform:translateX(0);transition:transform 1s linear}
+.sub span{position:relative}
+.toast{position:absolute;left:16px;right:16px;bottom:124px;background:#111928;color:#fff;font-size:13px;line-height:18px;padding:12px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.aside{width:300px;font-size:14px;line-height:1.5;color:#2B2F36;padding-top:8px}
+.aside h2{font-size:18px;margin:0 0 8px;color:#0F0F10}
+.aside ul{padding-left:18px;margin:8px 0}
+</style></head><body><div class="wrap"><div class="stage">
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="#000"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4.2c-1.8 0-3.5.7-4.7 1.8l1.3 1.3C5.5 6.5 6.7 6 8 6Zm0 3.6c-.6 0-1.1.2-1.5.6L8 11.8l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#000"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#000" opacity=".4"/></svg></span></div>
+  <div class="head">Enquire Now<button class="x" type="button" aria-label="Close"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"><path d="M1 1l13 13M14 1 1 14"/></svg></button></div>
+  <div class="body" id="body">
+    <div class="card"><div class="im" style="background-image:url(__THUMB__)"></div><div class="tx"><div class="n">iQ Vega, London</div><div class="l">London, England, GB</div><div class="p">From <b>£355 / week</b></div></div></div>
+    <div class="fields">
+      <div class="fc" data-k="fullName"><input class="in" id="f1" type="text" autocomplete="name"><label class="lb" for="f1">Your Full Name<span class="rq">*</span></label></div>
+      <div class="fc" data-k="email"><input class="in" id="f2" type="email" autocomplete="email"><label class="lb" for="f2">Your Email Address<span class="rq">*</span></label></div>
+      <div class="row">
+        <div class="code"><div class="fc on" data-k="code"><input class="in" id="f3" type="text" value="+91" autocomplete="off"><label class="lb" for="f3">Code<span class="rq">*</span></label></div><span class="ri" id="ri"></span><div class="opts" id="opts"></div></div>
+        <div class="mob"><div class="fc" data-k="mobileNumber"><input class="in" id="f4" type="tel" inputmode="tel" autocomplete="tel-national"><label class="lb" for="f4">Your Mobile Number<span class="rq">*</span></label></div></div>
+      </div>
+      <div class="ta-wrap"><div class="fc ta" data-k="query"><textarea class="in" id="f5" rows="3"></textarea><label class="lb" for="f5">Got Questions?</label></div><div class="cnt" id="cnt">0/150 characters</div></div>
+    </div>
+    <div class="comm"><p>Best Way To Reach You</p><div class="cg">
+      <label class="co"><input type="checkbox" value="whatsapp"><span>Whatsapp</span></label>
+      <label class="co"><input type="checkbox" value="email"><span>Email</span></label>
+      <label class="co"><input type="checkbox" value="call"><span>Call</span></label>
+    </div></div>
+  </div>
+  <div class="foot"><div class="terms">I agree with all the <a>terms</a> and <a>privacy</a> of amberstudent.</div><button class="sub" id="sub" type="button"><i class="fill"></i><span>Submit</span></button></div>
+  <div class="toast" id="toast"></div>
+</div>
+<div class="aside"><h2>Enquire Now · live today</h2>
+<p>A working copy of the form on amberstudent.com, built from the website's own code: same fields, sizes, colours and rules. Nothing is sent anywhere.</p>
+<ul><li>Tap a field: its label moves onto the border</li><li>Tap +91: the country list opens; type to filter</li><li>Tap ✕ on the code to clear it</li><li>Type in Got Questions? (150 characters max)</li><li>Press Submit with empty fields: boxes turn red, with no message</li></ul></div>
+</div></div>
+<script>
+const CODES=__CODES__;
+const X15='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+const CHEV='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const errs={};
+function setErr(k,v){errs[k]=v;const fc=$(`.fc[data-k="${k}"]`);fc&&fc.classList.toggle('err',!!v);}
+// floating labels: active when focused or has value
+$$('.fc').forEach(fc=>{const i=fc.querySelector('.in');
+  const sync=()=>fc.classList.toggle('on',document.activeElement===i||!!i.value);
+  i.addEventListener('focus',sync);i.addEventListener('blur',sync);i.addEventListener('input',sync);sync();});
+// typing clears that field's error (as live)
+['f1','f2','f4'].forEach(id=>$('#'+id).addEventListener('input',e=>setErr(e.target.closest('.fc').dataset.k,'')));
+// mobile: live strips spaces, dashes, brackets and dots, and ignores anything else that is not a digit
+const mob=$('#f4');let lastMob='';
+mob.addEventListener('input',()=>{const v=mob.value.replace(/[\s\-().]/g,'');if(/^\+?\d*$/.test(v)){mob.value=v;lastMob=v;}else{mob.value=lastMob;}});
+// Got Questions: 150 characters
+const ta=$('#f5'),cnt=$('#cnt');
+ta.addEventListener('input',()=>{if(ta.value.length>150)ta.value=ta.value.slice(0,150);cnt.textContent=ta.value.length+'/150 characters';});
+// country code dropdown, as live
+const code=$('#f3'),opts=$('#opts'),ri=$('#ri');let codeVal='+91';
+function icon(){ri.innerHTML=codeVal?X15:CHEV;}
+function render(list){opts.className='opts show';
+  if(!list.length){opts.className='opts show none';opts.textContent='No results';return;}
+  opts.innerHTML=list.map((c,i)=>`<div class="opt${c.l===codeVal?' sel':''}" data-i="${CODES.indexOf(c)}"><div>${c.l}</div><div class="d">${c.d}</div></div>`).join('');}
+code.addEventListener('focus',()=>render(CODES));
+code.addEventListener('input',()=>{const q=code.value.toLowerCase();render(CODES.filter(c=>c.v.toLowerCase().includes(q)).sort((a,b)=>a.l.length-b.l.length));});
+opts.addEventListener('mousedown',e=>e.preventDefault());
+opts.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const c=CODES[+o.dataset.i];codeVal=c.l;code.value=c.l;setErr('code','');opts.className='opts';icon();code.blur();});
+ri.addEventListener('mousedown',e=>e.preventDefault());
+ri.addEventListener('click',()=>{if(codeVal){codeVal='';code.value='';opts.className='opts';icon();code.closest('.fc').classList.remove('on');}else{code.focus();}});
+code.addEventListener('blur',()=>{setTimeout(()=>{opts.className='opts';},120);});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.code'))opts.className='opts';});
+icon();
+// submit: live validation; errors show only as red boxes and labels
+const sub=$('#sub'),toast=$('#toast');
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),2600);}
+sub.addEventListener('click',()=>{
+  const n=$('#f1').value.trim(),em=$('#f2').value.trim(),c=codeVal.trim(),m=mob.value.trim();
+  setErr('fullName',n?'':'req');
+  setErr('email',!em?'req':(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(em)?'':'invalid'));
+  setErr('code',c?'':'req');
+  setErr('mobileNumber',!m?'req':(/^\+[0-9]+$/.test(m)||!/^(\+[0-9]+|[0-9]+)$/.test(m)?'invalid':''));
+  if(Object.values(errs).some(Boolean))return;
+  sub.classList.remove('go');void sub.offsetWidth;sub.classList.add('go');
+  setTimeout(()=>{say('All filled in. On the live site, this now sends the enquiry and opens the success screen. This copy sends nothing.');sub.classList.remove('go');},1050);
+});
+</script></body></html>

@@ -1,0 +1,20 @@
+/// Today's three ways to reach you, as equal chips with a checkbox. Ticked = green, like a filled field.
+/// Amber Guarantee as one thin gold line along the top of the enquiry pop-up.
+struct GuaranteeStrip: View {
+    static let height: CGFloat = 42
+    var body: some View {
+        HStack(spacing: 12) {
+            Image("GuaranteeWordmark").resizable().scaledToFit().frame(width: 70.5, height: 28).offset(x: -2.5)
+                .frame(width: 68, height: 30, alignment: .leading)
+            Spacer(minLength: 0)
+            Text("Lowest price · Verified · 24/7 help").font(.sauce(size: 12)).foregroundStyle(V19.value)
+                .lineLimit(1).minimumScaleFactor(0.85)
+        }
+        .padding(.horizontal, 16)
+        .frame(height: Self.height)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Amber Guarantee. Lowest price, verified, 24/7 help.")
+    }
+}
+

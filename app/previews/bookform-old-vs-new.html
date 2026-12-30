@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookform · old vs new</title>
+<style>
+  :root { --ink:#0F172A; --ink3:#64748B; --line:#E2E8F0; --bg:#F4F5F7; --brand:#ED3A56; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 2; background: rgba(244,245,247,.92); backdrop-filter: blur(10px);
+           padding: 16px 24px 12px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.3px; }
+  header p { margin: 0; color: var(--ink3); }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  nav a { padding: 5px 11px; border: 1px solid #D9DDE3; border-radius: 999px; background: #fff; color: var(--ink);
+          text-decoration: none; font-size: 13px; }
+  nav a:hover { border-color: var(--ink); }
+  main { padding: 20px 24px 60px; display: grid; gap: 36px; }
+  section { scroll-margin-top: 120px; }
+  h2 { margin: 0 0 4px; font-size: 16px; }
+  .note { margin: 0 0 12px; color: var(--ink3); max-width: 720px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 390px)); gap: 20px; align-items: start; }
+  figure { margin: 0; }
+  figcaption { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 600; font-size: 13px; }
+  .tag { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .old .tag { background: #E9ECF1; color: #475569; }
+  .new .tag { background: #FEE9EF; color: var(--brand); }
+  img { display: block; width: 100%; height: auto; border-radius: 22px; background: #fff;
+        box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.08); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bookform: old (v6) vs new (v7)</h1>
+  <p>Same steps, fields and copy. New: the steps run in a District-style sheet over the property page.</p>
+  <nav>
+    <a href="#s1">1 · Stay and details</a><a href="#s2">2 · Application</a><a href="#s3">3 · Studies</a>
+    <a href="#s4">4 · Emergency</a><a href="#s5">5 · Guarantor</a><a href="#s5b">5b · Someone else</a>
+  </nav>
+</header>
+<main>
+  <section id="s1">
+    <h2>1 · Your stay and details</h2>
+    <p class="note">The photo header is gone: the property page stays in view behind the sheet. Fields are outlined, and Continue sits in a floating card with the amount.</p>
+    <div class="pair">
+      <figure class="old"><figcaption><span class="tag">Old</span>v6</figcaption><img src="bookform-cmp/old-1.png" alt="Old step 1"></figure>
+      <figure class="new"><figcaption><span class="tag">New</span>v7</figcaption><img src="bookform-cmp/new-1.png" alt="New step 1"></figure>
+    </div>
+  </section>
+  <section id="s2">
+    <h2>2 · Your application details</h2>
+    <p class="note">The dark top bar is replaced by the sheet header: "Booking at Vega, London" with the answer so far as a pill. Gender is three equal tiles. Progress moves into the footer card.</p>
+    <div class="pair">
+      <figure class="old"><figcaption><span class="tag">Old</span>v6</figcaption><img src="bookform-cmp/old-2.png" alt="Old step 2"></figure>
+      <figure class="new"><figcaption><span class="tag">New</span>v7</figcaption><img src="bookform-cmp/new-2.png" alt="New step 2"></figure>
+    </div>
+  </section>
+  <section id="s3">
+    <h2>3 · Your study details</h2>
+    <p class="note">A short step, so the sheet shrinks and the property page shows above it. Two answer pills.</p>
+    <div class="pair">
+      <figure class="old"><figcaption><span class="tag">Old</span>v6</figcaption><img src="bookform-cmp/old-3.png" alt="Old step 3"></figure>
+      <figure class="new"><figcaption><span class="tag">New</span>v7</figcaption><img src="bookform-cmp/new-3.png" alt="New step 3"></figure>
+    </div>
+  </section>
+  <section id="s4">
+    <h2>4 · Your emergency contact</h2>
+    <p class="note">Same fields. Three pills; the oldest fades off the left edge when the row is full.</p>
+    <div class="pair">
+      <figure class="old"><figcaption><span class="tag">Old</span>v6</figcaption><img src="bookform-cmp/old-4.png" alt="Old step 4"></figure>
+      <figure class="new"><figcaption><span class="tag">New</span>v7</figcaption><img src="bookform-cmp/new-4.png" alt="New step 4"></figure>
+    </div>
+  </section>
+  <section id="s5">
+    <h2>5 · Your guarantor details</h2>
+    <p class="note">The shortest step: most of the property page stays visible.</p>
+    <div class="pair">
+      <figure class="old"><figcaption><span class="tag">Old</span>v6</figcaption><img src="bookform-cmp/old-5.png" alt="Old step 5"></figure>
+      <figure class="new"><figcaption><span class="tag">New</span>v7</figcaption><img src="bookform-cmp/new-5.png" alt="New step 5"></figure>
+    </div>
+  </section>
+  <section id="s5b">
+    <h2>5b · Someone else is the guarantor (edge case)</h2>
+    <p class="note">A long form, so the sheet opens nearly to the top and scrolls inside.</p>
+    <div class="pair">
+      <figure class="old"><figcaption><span class="tag">Old</span>v6</figcaption><img src="bookform-cmp/old-5b.png" alt="Old step 5b"></figure>
+      <figure class="new"><figcaption><span class="tag">New</span>v7</figcaption><img src="bookform-cmp/new-5b.png" alt="New step 5b"></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>

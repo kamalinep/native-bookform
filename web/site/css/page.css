@@ -1,0 +1,76 @@
+/* On a computer the prototype runs in an iPhone, like the Simulator. On a phone it is the whole screen. */
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: light; background: #F3F4F6; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+body { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; background: #F3F4F6; color: #1F2A37; font-family: 'Open Sauce One', sans-serif; line-height: 1.2; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+header { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 64px; padding: 0 24px; }
+header h1 { font-size: 16px; line-height: 20px; font-weight: 700; }
+header p { margin-top: 2px; font-size: 12px; line-height: 16px; color: #4B5563; }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #E6E9EE; }
+.tabs button { height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: none; font: 500 14px/17px 'Open Sauce One', sans-serif; color: #4B5563; white-space: nowrap; cursor: pointer; }
+.tabs [aria-selected=true] { background: #fff; color: #1F2A37; font-weight: 600; box-shadow: 0 1px 3px rgba(31, 42, 55, .14); }
+.again { justify-self: end; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #DDE1E6; font: 500 14px/17px 'Open Sauce One', sans-serif; color: #1F2A37; cursor: pointer; }
+.again:active { background: #EBEEF2; }
+main { position: relative; flex: 1; min-height: 0; }
+.device { position: absolute; left: 50%; top: 4px; width: 426px; height: 898px; border-radius: 67px; background: #0C0E12; box-shadow: inset 0 0 0 1.5px #555B66, 0 0 0 2px #8B919C, 0 0 0 3px #5B616C, 0 24px 48px -12px rgba(31, 42, 55, .28); transform-origin: 0 0; }
+.k { position: absolute; width: 4px; border-radius: 2px 0 0 2px; background: #6C727D; left: -6px; }
+.k1 { top: 168px; height: 32px; } .k2 { top: 232px; height: 62px; } .k3 { top: 310px; height: 62px; }
+.k4 { left: auto; right: -6px; top: 262px; height: 100px; border-radius: 0 2px 2px 0; }
+.screen { position: absolute; left: 12px; top: 12px; width: 402px; height: 874px; border-radius: 55px; overflow: hidden; background: #fff; isolation: isolate; }
+/* --sb: the clock's strip on top, --bb: the home bar's strip below */
+.phone { --sb: 68px; --bb: 34px; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; isolation: isolate; transform-origin: 0 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.phone:not(.on) { visibility: hidden; pointer-events: none; }
+.phone:not(.on) * { visibility: hidden !important; }
+.phone .eng { height: calc(100% - var(--bb)); }
+.phone input { -webkit-user-select: text; user-select: text; }
+.isl { position: absolute; z-index: 60; left: 50%; top: 14px; width: 126px; height: 37px; margin-left: -63px; border-radius: 19px; background: #000; pointer-events: none; }
+.home { position: absolute; z-index: 60; left: 50%; bottom: 8px; width: 140px; height: 5px; margin-left: -70px; border-radius: 3px; background: #11151C; pointer-events: none; }
+/* these only cut what sticks out. Nothing, not a phone's own keyboard or the Tab key, may scroll them */
+body, .screen, .phone, .phone .eng, .phone .eng .ph, .phone .eng .o-all, .phone .eng .x-all, .phone .eng .ho, .after .ph { overflow: clip; }
+.after { position: absolute; inset: 0; z-index: 20; background: #fff; opacity: 0; visibility: hidden; transition: opacity .3s ease-out, visibility 0s .3s; }
+.after.y { opacity: 1; visibility: visible; transition: opacity .36s ease-out; }
+/* the iPhone's own numbers: the clock's strip is 62, the page's name stands in the middle of the 68 under it, the pills 80 */
+@media (min-width: 601px), (not (pointer: coarse)) {
+  .phone .eng { --tb: calc(var(--sb) + 62px); }
+  .phone .eng .sb { height: 62px; padding-top: 4px; }
+  .phone .eng .o-h { height: 130px; padding-top: 62px; }
+  .phone .eng .q-f { padding-bottom: 6px; }
+}
+/* a narrow window on a computer keeps the iPhone, the row above it gets shorter */
+@media (max-width: 720px) {
+  header { grid-template-columns: auto auto; justify-content: space-between; gap: 8px; padding: 0 16px; }
+  header > div:first-child { display: none; }
+}
+@media (max-width: 420px) { .tabs button { padding: 0 8px; } .again { padding: 0 8px; } .tabs button, .again { font-size: 12px; } }
+/* long lists only draw the rows that are on the screen */
+.phone .ol button { content-visibility: auto; contain-intrinsic-size: auto 52px; }
+
+/* the switch that floats over the app: the same small tab at the edge */
+.flo { display: none; }
+@media (max-width: 600px) and (pointer: coarse) {
+  html, body { background: #fff; }
+  header, .k, .isl, .home { display: none; }
+  .device { inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; background: #fff; box-shadow: none; }
+  .screen { inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; }
+  .phone { --sb: env(safe-area-inset-top, 0px); --bb: env(safe-area-inset-bottom, 0px); }
+  .phone .im1 { margin-top: -10.5%; }
+  .phone .sb { display: none; }
+  .flo { position: fixed; z-index: 90; right: 0; top: 74%; display: block; touch-action: none; -webkit-user-select: none; user-select: none; transition: top .42s cubic-bezier(.32, .72, 0, 1); }
+  .flo.out { top: 22%; }
+  .flo button { border: 0; background: none; font: 600 14px/17px 'Open Sauce One', sans-serif; color: rgba(255, 255, 255, .9); text-align: left; cursor: pointer; }
+  .flo .tab { position: absolute; right: 0; top: -18px; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px 0 13px; border-radius: 18px 0 0 18px; background: rgba(18, 23, 38, .82); box-shadow: 0 4px 14px rgba(17, 21, 28, .2); font-size: 13px; color: #fff; white-space: nowrap; transform: translateX(calc(100% - 16px)); transition: transform .42s cubic-bezier(.32, .72, 0, 1), opacity .2s ease-out; }
+  .flo .tab i { font-style: normal; transform: translateX(-9px); transition: transform .42s cubic-bezier(.32, .72, 0, 1); }
+  .flo .tab::before { content: ''; position: absolute; inset: -10px -4px -10px -14px; }
+  .flo.out .tab, .flo.out .tab i { transform: none; }
+  .flo .list { position: absolute; right: 12px; top: -92px; width: 200px; padding: 8px 6px 6px; border-radius: 18px; background: rgba(18, 23, 38, .94); box-shadow: 0 12px 32px rgba(17, 21, 28, .28); opacity: 0; visibility: hidden; transform: translateX(16px) scale(.96); transform-origin: 100% 50%; transition: opacity .18s ease-out, transform .32s cubic-bezier(.32, .72, 0, 1), visibility 0s .3s; }
+  .flo .list small { display: block; padding: 2px 10px 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(255, 255, 255, .64); }
+  .flo .list button { display: block; width: 100%; height: 44px; padding: 0 10px; border-radius: 12px; }
+  .flo .list button[aria-selected=true] { background: #fff; color: #121726; }
+  .flo .list [data-again] { margin-top: 4px; }
+  .flo.open .list { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease-out, transform .32s cubic-bezier(.32, .72, 0, 1); }
+  .flo.away:not(.open) .tab { transform: translateX(110%); }
+  .flo.open .tab { opacity: 0; pointer-events: none; }
+}
+button:focus-visible { outline: 2px solid #7F8593; outline-offset: 2px; }
+.phone :is(.fd, .kb button, .sb2 button):focus-visible { outline: none; }
+/* the strip under the keyboard is the keyboard */
+.phone:has(.kon) { background: #D4D7DE; }

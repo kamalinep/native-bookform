@@ -1,0 +1,473 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0667CC585992EDF01F91C935 /* RoomPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BAF88B787E09DD14CDF97FE /* RoomPage.swift */; };
+		093B4840AD573F99187E8CFD /* V19Check.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56DA7AF61EDAC039E0C5A962 /* V19Check.swift */; };
+		151B4BBF929D38DAC45193B3 /* ContactScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012A29FEAF8B8A896FF905CF /* ContactScreens.swift */; };
+		2314254A2528D2F523DFD412 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68988237731FB1377F3B86F4 /* App.swift */; };
+		2973C0CD6CD0EC31E26B853E /* PassportScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7F9F6CC04ED6759C158C95 /* PassportScreens.swift */; };
+		2AFC56F0D4184EFE4F44B27E /* Chrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD4F48FB3BEBF24D1574D74 /* Chrome.swift */; };
+		2BCF4FA640E0FD42BD046BA1 /* V19Folds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99965A44412D101F1EE6A677 /* V19Folds.swift */; };
+		471A4498962C5AEDF10A48E7 /* OpenSauceOne-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3E9ADF6E26207F13EC45FDC0 /* OpenSauceOne-Medium.ttf */; };
+		47BECB3C90952A02D231ECEA /* OpenSauceOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B3140FEA2F20152D68289A62 /* OpenSauceOne-Regular.ttf */; };
+		4E1341D75E7C13EF965CE5A0 /* StartScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 906E1B1AD937FDCFF02A2238 /* StartScreens.swift */; };
+		4EF0B3B3C5D03D14F8EB26B2 /* PropertyScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A708B5100C09B228909C068D /* PropertyScreens.swift */; };
+		57DB8403A0F10F194B3BBFED /* OpenSauceOne-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 12511238D9BAAE1497BBFF6F /* OpenSauceOne-SemiBold.ttf */; };
+		582FCA6A06FB3AC263BD31DF /* BookSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B02A2180C3BF9CA73546364A /* BookSheet.swift */; };
+		5E0604E7825E9FA74B811519 /* LeadFormScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBDA026968CEE9785B3F737 /* LeadFormScreens.swift */; };
+		608370BE8C3889811FB13253 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804B1A0DF5A6EC9025D79AF7 /* Components.swift */; };
+		66C8FBA8923976A664ADEB23 /* V19Payment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF7531B8067F825060C7361 /* V19Payment.swift */; };
+		7813F0FFF722C95D0D7AFC19 /* V19Bookform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF542A2FD9DF7E5CA8C9E0E /* V19Bookform.swift */; };
+		8A3B4D16581AFB6D2C7E76E2 /* PayScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57B01E6933B44E78CE493ADD /* PayScreens.swift */; };
+		8B1EB7283683D8065545B5BA /* V19Pay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C0B8F25D70DDB46AE4BCA5 /* V19Pay.swift */; };
+		917AFA8E908BD26526472F12 /* Directions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E929EA16145B0C27A9A8E2C /* Directions.swift */; };
+		974812C5C3A066A5725404F6 /* OpenSauceOne-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 186AFCA6D567731C8D9530B1 /* OpenSauceOne-Bold.ttf */; };
+		99299F2BB7A9FEEC7D5CD946 /* V19Door.swift in Sources */ = {isa = PBXBuildFile; fileRef = A148A9419F77EC47CA9987A9 /* V19Door.swift */; };
+		A38B1A666C9D25611EC2211F /* V19Edit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92962DA5AC2BBCCC7251DF92 /* V19Edit.swift */; };
+		B44266850E9EBB02677EDD51 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D9925505B4ADA23978212AAB /* Assets.xcassets */; };
+		B7B52C1D2C7E66590662A8ED /* V19Offers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E0EC6F706C1C8EFA8F8DCA /* V19Offers.swift */; };
+		B8D278A51C8CD265AF02B69F /* BookDirections.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD6227FF587F20B971569FB2 /* BookDirections.swift */; };
+		B8ED8E192314AC095F9B6748 /* Open Sauce One OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2FF3B6667C03D0F18B245A2C /* Open Sauce One OFL.txt */; };
+		D356B19D695DED0555ACDE16 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60CA11592E34F8CC3A529695 /* Model.swift */; };
+		D70B8CCC609E1AAD6AB29085 /* OpenSauceOne-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BFD54C0864BC7E24C2ACB08E /* OpenSauceOne-ExtraBold.ttf */; };
+		E43F1AD9AC4DBE814782470B /* V19Passport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ABE077F02FC649D04D0B4BD /* V19Passport.swift */; };
+		EAA2907235C1BABE1B4F5DF8 /* V19Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05FD4F8EAFDE4C705FE80AA /* V19Tag.swift */; };
+		EFA068562F7F68294748FF06 /* Sauce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AEA842E2A5AB86272979CF /* Sauce.swift */; };
+		FA281AC9B82AA9FD39C71587 /* LeadVariants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27CE4B9D3F31CFFCD3B78E1 /* LeadVariants.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		012A29FEAF8B8A896FF905CF /* ContactScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactScreens.swift; sourceTree = "<group>"; };
+		0CF542A2FD9DF7E5CA8C9E0E /* V19Bookform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Bookform.swift; sourceTree = "<group>"; };
+		12511238D9BAAE1497BBFF6F /* OpenSauceOne-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenSauceOne-SemiBold.ttf"; sourceTree = "<group>"; };
+		17AEA842E2A5AB86272979CF /* Sauce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sauce.swift; sourceTree = "<group>"; };
+		186AFCA6D567731C8D9530B1 /* OpenSauceOne-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenSauceOne-Bold.ttf"; sourceTree = "<group>"; };
+		1E929EA16145B0C27A9A8E2C /* Directions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Directions.swift; sourceTree = "<group>"; };
+		1FBDA026968CEE9785B3F737 /* LeadFormScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeadFormScreens.swift; sourceTree = "<group>"; };
+		21C0B8F25D70DDB46AE4BCA5 /* V19Pay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Pay.swift; sourceTree = "<group>"; };
+		2ABE077F02FC649D04D0B4BD /* V19Passport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Passport.swift; sourceTree = "<group>"; };
+		2FF3B6667C03D0F18B245A2C /* Open Sauce One OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Open Sauce One OFL.txt"; sourceTree = "<group>"; };
+		3E9ADF6E26207F13EC45FDC0 /* OpenSauceOne-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenSauceOne-Medium.ttf"; sourceTree = "<group>"; };
+		50E0EC6F706C1C8EFA8F8DCA /* V19Offers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Offers.swift; sourceTree = "<group>"; };
+		56DA7AF61EDAC039E0C5A962 /* V19Check.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Check.swift; sourceTree = "<group>"; };
+		57B01E6933B44E78CE493ADD /* PayScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayScreens.swift; sourceTree = "<group>"; };
+		5EEAB376854BEF0EC02941C3 /* Bookform.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Bookform.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		60CA11592E34F8CC3A529695 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		68988237731FB1377F3B86F4 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		7BAF88B787E09DD14CDF97FE /* RoomPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPage.swift; sourceTree = "<group>"; };
+		804B1A0DF5A6EC9025D79AF7 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		906E1B1AD937FDCFF02A2238 /* StartScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartScreens.swift; sourceTree = "<group>"; };
+		92962DA5AC2BBCCC7251DF92 /* V19Edit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Edit.swift; sourceTree = "<group>"; };
+		99965A44412D101F1EE6A677 /* V19Folds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Folds.swift; sourceTree = "<group>"; };
+		A148A9419F77EC47CA9987A9 /* V19Door.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Door.swift; sourceTree = "<group>"; };
+		A708B5100C09B228909C068D /* PropertyScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PropertyScreens.swift; sourceTree = "<group>"; };
+		B02A2180C3BF9CA73546364A /* BookSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookSheet.swift; sourceTree = "<group>"; };
+		B3140FEA2F20152D68289A62 /* OpenSauceOne-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenSauceOne-Regular.ttf"; sourceTree = "<group>"; };
+		BA7F9F6CC04ED6759C158C95 /* PassportScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportScreens.swift; sourceTree = "<group>"; };
+		BFD54C0864BC7E24C2ACB08E /* OpenSauceOne-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenSauceOne-ExtraBold.ttf"; sourceTree = "<group>"; };
+		CD6227FF587F20B971569FB2 /* BookDirections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookDirections.swift; sourceTree = "<group>"; };
+		D9925505B4ADA23978212AAB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DAF7531B8067F825060C7361 /* V19Payment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Payment.swift; sourceTree = "<group>"; };
+		DDD4F48FB3BEBF24D1574D74 /* Chrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chrome.swift; sourceTree = "<group>"; };
+		E05FD4F8EAFDE4C705FE80AA /* V19Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V19Tag.swift; sourceTree = "<group>"; };
+		F27CE4B9D3F31CFFCD3B78E1 /* LeadVariants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeadVariants.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		054068A27CF00FE2EEF33FE5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				68988237731FB1377F3B86F4 /* App.swift */,
+				CD6227FF587F20B971569FB2 /* BookDirections.swift */,
+				B02A2180C3BF9CA73546364A /* BookSheet.swift */,
+				DDD4F48FB3BEBF24D1574D74 /* Chrome.swift */,
+				804B1A0DF5A6EC9025D79AF7 /* Components.swift */,
+				012A29FEAF8B8A896FF905CF /* ContactScreens.swift */,
+				1E929EA16145B0C27A9A8E2C /* Directions.swift */,
+				1FBDA026968CEE9785B3F737 /* LeadFormScreens.swift */,
+				F27CE4B9D3F31CFFCD3B78E1 /* LeadVariants.swift */,
+				60CA11592E34F8CC3A529695 /* Model.swift */,
+				BA7F9F6CC04ED6759C158C95 /* PassportScreens.swift */,
+				57B01E6933B44E78CE493ADD /* PayScreens.swift */,
+				A708B5100C09B228909C068D /* PropertyScreens.swift */,
+				7BAF88B787E09DD14CDF97FE /* RoomPage.swift */,
+				17AEA842E2A5AB86272979CF /* Sauce.swift */,
+				906E1B1AD937FDCFF02A2238 /* StartScreens.swift */,
+				0CF542A2FD9DF7E5CA8C9E0E /* V19Bookform.swift */,
+				56DA7AF61EDAC039E0C5A962 /* V19Check.swift */,
+				A148A9419F77EC47CA9987A9 /* V19Door.swift */,
+				92962DA5AC2BBCCC7251DF92 /* V19Edit.swift */,
+				99965A44412D101F1EE6A677 /* V19Folds.swift */,
+				50E0EC6F706C1C8EFA8F8DCA /* V19Offers.swift */,
+				2ABE077F02FC649D04D0B4BD /* V19Passport.swift */,
+				21C0B8F25D70DDB46AE4BCA5 /* V19Pay.swift */,
+				DAF7531B8067F825060C7361 /* V19Payment.swift */,
+				E05FD4F8EAFDE4C705FE80AA /* V19Tag.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		137668E704D59F84F35EDF5A /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				2FF3B6667C03D0F18B245A2C /* Open Sauce One OFL.txt */,
+				186AFCA6D567731C8D9530B1 /* OpenSauceOne-Bold.ttf */,
+				BFD54C0864BC7E24C2ACB08E /* OpenSauceOne-ExtraBold.ttf */,
+				3E9ADF6E26207F13EC45FDC0 /* OpenSauceOne-Medium.ttf */,
+				B3140FEA2F20152D68289A62 /* OpenSauceOne-Regular.ttf */,
+				12511238D9BAAE1497BBFF6F /* OpenSauceOne-SemiBold.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		19927462B49F295AC5F33F05 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5EEAB376854BEF0EC02941C3 /* Bookform.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		21BAB4EA017C8CCE907324E6 = {
+			isa = PBXGroup;
+			children = (
+				CC9630A9754E8F197DA74B9E /* Bookform */,
+				19927462B49F295AC5F33F05 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CC9630A9754E8F197DA74B9E /* Bookform */ = {
+			isa = PBXGroup;
+			children = (
+				D9925505B4ADA23978212AAB /* Assets.xcassets */,
+				137668E704D59F84F35EDF5A /* Fonts */,
+				054068A27CF00FE2EEF33FE5 /* Sources */,
+			);
+			path = Bookform;
+			sourceTree = "<group>";
+		};
+		"TEMP_1677DEA7-340E-4972-9A9F-F28B3F108EBF" /* .claude */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = .claude;
+			sourceTree = "<group>";
+		};
+		"TEMP_CBE10D96-C38D-42BE-A35E-FEA266BDB111" /* .claude */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = .claude;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EED53BD8BB3F07FD101E7E3B /* Bookform */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4153ACC43FD83F2600389146 /* Build configuration list for PBXNativeTarget "Bookform" */;
+			buildPhases = (
+				90A938066E9B6C7888A2A9B6 /* Sources */,
+				D04A114B4A0855D397B83851 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Bookform;
+			packageProductDependencies = (
+			);
+			productName = Bookform;
+			productReference = 5EEAB376854BEF0EC02941C3 /* Bookform.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00BD37E985E2D75E8136DD8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EED53BD8BB3F07FD101E7E3B = {
+						DevelopmentTeam = L7G4U5VMU7;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D39434D56747E5C2DFCE0BB5 /* Build configuration list for PBXProject "Bookform" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 21BAB4EA017C8CCE907324E6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 19927462B49F295AC5F33F05 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EED53BD8BB3F07FD101E7E3B /* Bookform */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D04A114B4A0855D397B83851 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B44266850E9EBB02677EDD51 /* Assets.xcassets in Resources */,
+				B8ED8E192314AC095F9B6748 /* Open Sauce One OFL.txt in Resources */,
+				974812C5C3A066A5725404F6 /* OpenSauceOne-Bold.ttf in Resources */,
+				D70B8CCC609E1AAD6AB29085 /* OpenSauceOne-ExtraBold.ttf in Resources */,
+				471A4498962C5AEDF10A48E7 /* OpenSauceOne-Medium.ttf in Resources */,
+				47BECB3C90952A02D231ECEA /* OpenSauceOne-Regular.ttf in Resources */,
+				57DB8403A0F10F194B3BBFED /* OpenSauceOne-SemiBold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		90A938066E9B6C7888A2A9B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2314254A2528D2F523DFD412 /* App.swift in Sources */,
+				B8D278A51C8CD265AF02B69F /* BookDirections.swift in Sources */,
+				582FCA6A06FB3AC263BD31DF /* BookSheet.swift in Sources */,
+				2AFC56F0D4184EFE4F44B27E /* Chrome.swift in Sources */,
+				608370BE8C3889811FB13253 /* Components.swift in Sources */,
+				151B4BBF929D38DAC45193B3 /* ContactScreens.swift in Sources */,
+				917AFA8E908BD26526472F12 /* Directions.swift in Sources */,
+				5E0604E7825E9FA74B811519 /* LeadFormScreens.swift in Sources */,
+				FA281AC9B82AA9FD39C71587 /* LeadVariants.swift in Sources */,
+				D356B19D695DED0555ACDE16 /* Model.swift in Sources */,
+				2973C0CD6CD0EC31E26B853E /* PassportScreens.swift in Sources */,
+				8A3B4D16581AFB6D2C7E76E2 /* PayScreens.swift in Sources */,
+				4EF0B3B3C5D03D14F8EB26B2 /* PropertyScreens.swift in Sources */,
+				0667CC585992EDF01F91C935 /* RoomPage.swift in Sources */,
+				EFA068562F7F68294748FF06 /* Sauce.swift in Sources */,
+				4E1341D75E7C13EF965CE5A0 /* StartScreens.swift in Sources */,
+				7813F0FFF722C95D0D7AFC19 /* V19Bookform.swift in Sources */,
+				093B4840AD573F99187E8CFD /* V19Check.swift in Sources */,
+				99299F2BB7A9FEEC7D5CD946 /* V19Door.swift in Sources */,
+				A38B1A666C9D25611EC2211F /* V19Edit.swift in Sources */,
+				2BCF4FA640E0FD42BD046BA1 /* V19Folds.swift in Sources */,
+				B7B52C1D2C7E66590662A8ED /* V19Offers.swift in Sources */,
+				E43F1AD9AC4DBE814782470B /* V19Passport.swift in Sources */,
+				8B1EB7283683D8065545B5BA /* V19Pay.swift in Sources */,
+				66C8FBA8923976A664ADEB23 /* V19Payment.swift in Sources */,
+				EAA2907235C1BABE1B4F5DF8 /* V19Tag.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		06845A1A383360203D99D82D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Bookform;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amber.prototype.bookform.l7g4u5;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		591E3999B20902BBA92B4FFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = L7G4U5VMU7;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AECDEA1AAC7EEEE02CF380D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Bookform;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amber.prototype.bookform.l7g4u5;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FA5B3572B4F75864C206BC7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = L7G4U5VMU7;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4153ACC43FD83F2600389146 /* Build configuration list for PBXNativeTarget "Bookform" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AECDEA1AAC7EEEE02CF380D4 /* Debug */,
+				06845A1A383360203D99D82D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D39434D56747E5C2DFCE0BB5 /* Build configuration list for PBXProject "Bookform" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				591E3999B20902BBA92B4FFB /* Debug */,
+				FA5B3572B4F75864C206BC7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00BD37E985E2D75E8136DD8 /* Project object */;
+}
