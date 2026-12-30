@@ -1152,9 +1152,9 @@
 .eng .gb,.eng .eh .gb{background:none}
 .eng .tc{height:160px}
 .eng .tc>img{width:60px;height:60px;border-radius:10px}
-.eng .tc h3{left:87px}
-.eng .tc p{left:87px;top:39px;line-height:14px}
-.eng .tc p em{display:flex;align-items:center;margin-top:4px;font-style:normal;color:#1F2A37}
+.eng .tc h3{left:87px;right:16px;top:15px;height:58px}
+.eng .tc p{left:87px;top:59px;line-height:14px}
+.eng .tc p em{display:flex;align-items:center;white-space:nowrap;margin-top:0;font-style:normal;color:#1F2A37}
 .eng .tc p em svg{margin:0 3px 0 10px}
 .eng .tc p em b{font-weight:500}
 .eng .tc p br{display:none}

@@ -34,7 +34,7 @@ struct V19Glance: View {
             Row(step: 0, id: b.email.isEmpty ? "Your personal details" : b.email, icon: "Check-User", value: b.fullName.trimmingCharacters(in: .whitespaces)) { nav.enquirySheet = true },
             Row(step: 2, id: "Home address", icon: "Check-Home", value: [b.city, b.residence].filter { !$0.isEmpty }.joined(separator: ", ")) { nav.change(2) },
             Row(step: 3, id: "Studies", icon: "Check-School", value: b.university) { nav.change(3) },
-            Row(step: 4, id: "Emergency contact", icon: "Check-Phone",
+            Row(step: 4, id: "Emergency contact", icon: "Check-Emergency",
                 value: b.relation.isEmpty || b.emName.isEmpty ? b.emName : "\(b.emName) (\(b.relation))") { nav.change(4) },
             Row(step: 5, id: "Guarantor", icon: "Check-Guarantor", value: b.guarantorName) { nav.change(5) },
         ]
@@ -131,15 +131,14 @@ struct V19RoomTicket: View {
                     .opacity(bare ? 0 : 1)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(booking.room).font(.sauce(size: 16, weight: .semibold)).foregroundStyle(V19.heading).frame(height: 20)
-                    // A long property name keeps its line to itself. It is never cut off.
+                    // The property leads, as in My bookings. A long name takes a second line and is never cut off.
                     ViewThatFits(in: .horizontal) {
-                        Text(booking.propertyName)
-                        Text(Prototype.property)
+                        Text(Prototype.property).frame(height: 20)
+                        Text(Prototype.property).lineLimit(2).lineSpacing(1).fixedSize(horizontal: false, vertical: true).frame(height: 40)
                     }
-                    .font(.sauce(size: 12)).foregroundStyle(V19.grey).frame(height: Sauce.line(12))
+                    .font(.sauce(size: 16, weight: .semibold)).foregroundStyle(V19.heading)
                     HStack(spacing: 10) {
-                        Text("\(booking.weekly)/week").font(.sauce(size: 12))
+                        Text("\(booking.room) · \(booking.weekly)/week").font(.sauce(size: 12))
                         HStack(spacing: 3) {
                             Image(systemName: "star.fill").font(.system(size: 9.5))
                             Text("5.0").font(.sauce(size: 12, weight: .medium))

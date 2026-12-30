@@ -923,7 +923,7 @@ private struct FoldRow: View {
     let done: Bool
     let open: () -> Void
 
-    private static let icons = ["Check-User", "Check-Home", "Check-School", "Check-Phone", "Check-Guarantor"]
+    private static let icons = ["Check-User", "Check-Home", "Check-School", "Check-Emergency", "Check-Guarantor"]
     private static let names = ["Personal details", "Details", "Study", "Emergency contact", "Guarantor"]
 
     var body: some View {

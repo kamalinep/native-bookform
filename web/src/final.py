@@ -41,7 +41,7 @@ nd('Fill in their details','Add their details')
 nd('Only ${PROPERTY} sees this, to help if you need it','Shared only with the property')
 nd('For 48 hours after you book','Within 48 hours of booking');nd("'And No Place, No Pay'","'Also covers No Place, No Pay'")
 nd('Make sure they are on for your card','Must be enabled on your card');nd("'Goes to the payment gateway'","'Charged by the payment gateway'")
-nd("put('facts',`${money(b.rent)}/week · ${b.size} sqm · Private bath`)","put('facts',money(b.rent)+'/week')")
+nd("put('facts',`${money(b.rent)}/week · ${b.size} sqm · Private bath`)","put('facts',b.room+' · '+money(b.rent)+'/week')")
 # ---- the top: 76 on the form, 68 on the room page and on Check your details. The page scrolls from under the 68, the pills hang 8 lower
 nd("const PILL=64,HD=64","const PILL=76,HD=64,CLW=120")
 nd('stroke="#B9C0CB" stroke-dasharray="5 4"','stroke="#D3D8DF" stroke-dasharray="5 4"')
@@ -98,7 +98,7 @@ nd("swap(room,'form').then(()=>{if(g!==gen||end()||act)return;","swap(room,'form
 # ---- the row icons of "Check your details", the same Pikaicons as in the app
 _A='/Users/amberuser/bookform/.claude/worktrees/pills-and-one-page/BookformPrototype/Bookform/Assets.xcassets/'
 _ic=_json.loads(open(S+'js/icons.js').read().split('const IC=')[1].split(';\nconst LOGO=')[0])
-for _k,_f in (('User','Check-User'),('Home','Check-Home'),('School','Check-School'),('Phone','Check-Phone'),('Guarantor','Check-Guarantor'),('KCancellation','Know-Cancellation'),('KTerms','Check-Terms'),('KGlobe','Know-Globe'),('KReceipt','Know-Receipt')):
+for _k,_f in (('User','Check-User'),('Home','Check-Home'),('School','Check-School'),('Phone','Check-Emergency'),('Guarantor','Check-Guarantor'),('KCancellation','Know-Cancellation'),('KTerms','Check-Terms'),('KGlobe','Know-Globe'),('KReceipt','Know-Receipt')):
     _s=open(_A+_f+'.imageset/'+_f.lower()+'.svg').read().strip();_o=_ic[_k]
     _w=_re.search(r'width="(\d+)" height="(\d+)"',_o);_cl='class="ic" ' if 'class="ic"' in _o else ''
     _s=_re.sub(r'<svg width="[\d.]+" height="[\d.]+"','<svg '+_cl+'width="%s" height="%s"'%_w.groups(),_s,count=1);_ic[_k]=_s
@@ -110,6 +110,7 @@ for _a,_b in zip(('#B57B2A','#D9A75E','#B07A2C'),('#9A6418','#C08A3A','#95611A')
     assert _all.count(_a)==1;_all=_all.replace(_a,_b)
 open(S+'js/icons.js','w').write(_all)
 # ---- the stay card (2026-12-30): photo 60, name, price and a plain star on top; the ticket with its notches, dashed line and plain dates below. 4 taller than before
+nd('<h3 data-b="room"></h3><p>${PROPERTY}<br><span','<h3>${PROPERTY}</h3><p><br><span')
 nd('<br><span data-b="facts"></span></p><span class="rt">5.0<i>/5</i></span>',
  '<br><em><span data-b="facts"></span><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.7l-6.1 3.4 1.3-6.9L2.1 9.4l6.900-.9z"/></svg><b aria-label="Rated 5.0 out of 5">5.0</b></em></p>')
 nd("ER=[200,260,320,396,456]","ER=[204,264,324,400,460]")
