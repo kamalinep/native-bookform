@@ -776,7 +776,7 @@ struct V19FoldPage: View {
         return CGRect(x: 16, y: picks.topGap + n * (RoomPicks.rowHeight + picks.gap) - picks.offsetY, width: width - 32, height: RoomPicks.ticketHeight)
     }
     private func ticketRect() -> CGRect {
-        CGRect(x: 16, y: top + 12 - spot.y, width: width - 32, height: 155)
+        CGRect(x: 16, y: top + 12 - spot.y, width: width - 32, height: V19RoomTicket.card)
     }
 
     private func leaveRooms() {
@@ -1072,10 +1072,10 @@ private struct RoomToTicket: View, Animatable {
                 }
                 Color.clear.overlay { Image(booking.roomImage).resizable().scaledToFill() }.clipped().opacity(t)
             }
-            .frame(width: ahead(card.width, 56), height: ahead(RoomPicks.ticketPhoto, 56))
-            .clipShape(UnevenRoundedRectangle(topLeadingRadius: ahead(16, 8), bottomLeadingRadius: ahead(0, 8),
-                                              bottomTrailingRadius: ahead(0, 8), topTrailingRadius: ahead(16, 8), style: .continuous))
-            .offset(x: ahead(0, 16), y: ahead(0, 17))
+            .frame(width: ahead(card.width, V19RoomTicket.photo), height: ahead(RoomPicks.ticketPhoto, V19RoomTicket.photo))
+            .clipShape(UnevenRoundedRectangle(topLeadingRadius: ahead(16, 10), bottomLeadingRadius: ahead(0, 10),
+                                              bottomTrailingRadius: ahead(0, 10), topTrailingRadius: ahead(16, 10), style: .continuous))
+            .offset(x: ahead(0, 16), y: ahead(0, 16))
         }
         .frame(width: card.width, height: mix(card.height, ticket.height), alignment: .topLeading)
         .overlay {

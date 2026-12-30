@@ -111,10 +111,12 @@ struct V19Glance: View {
 
 // MARK: - The room on a ticket
 
-/// The room above the tear line, the stay below it, and Change on its bottom edge.
+/// The room above the tear line, the stay below it, on one ticket.
 struct V19RoomTicket: View {
-    /// The ticket, and the 16 below it that Change hangs into.
-    static let height: CGFloat = 171
+    static let card: CGFloat = 159
+    /// The card, and the 16 below it that Change hangs into.
+    static let height: CGFloat = card + 16
+    static let photo: CGFloat = 60
     @Environment(Nav.self) var nav
     @Environment(Booking.self) var booking
     /// Without its photo and outline, for when those two are still on their way.
@@ -124,27 +126,33 @@ struct V19RoomTicket: View {
         VStack(spacing: 32) {
             HStack(spacing: 12) {
                 Image(booking.roomImage).resizable().scaledToFill()
-                    .frame(width: 56, height: 56)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .frame(width: Self.photo, height: Self.photo)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .opacity(bare ? 0 : 1)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 8) {
-                        Text(booking.room).font(.sauce(size: 16, weight: .semibold)).foregroundStyle(V19.ink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        RatingChip()
-                    }
-                    .frame(height: 20)
-                    // A long property name keeps its line to itself, and the price goes to the line below. Neither is cut off.
+                    Text(booking.room).font(.sauce(size: 16, weight: .semibold)).foregroundStyle(V19.heading).frame(height: 20)
+                    // A long property name keeps its line to itself. It is never cut off.
                     ViewThatFits(in: .horizontal) {
-                        lines(booking.propertyName, "\(booking.weekly)/week")
-                        lines(Prototype.property, "\(booking.weekly)/week")
+                        Text(booking.propertyName)
+                        Text(Prototype.property)
                     }
+                    .font(.sauce(size: 12)).foregroundStyle(V19.grey).frame(height: Sauce.line(12))
+                    HStack(spacing: 10) {
+                        Text("\(booking.weekly)/week").font(.sauce(size: 12))
+                        HStack(spacing: 3) {
+                            Image(systemName: "star.fill").font(.system(size: 9.5))
+                            Text("5.0").font(.sauce(size: 12, weight: .medium))
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Rated 5.0 out of 5")
+                    }
+                    .foregroundStyle(V19.ink).frame(height: Sauce.line(12))
                 }
                 .lineLimit(1).minimumScaleFactor(0.85)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(height: 56)
+            .frame(height: Self.photo)
             HStack(alignment: .top, spacing: 8) {
                 day(booking.moveIn, "Move in", .leading)
                 HStack(spacing: 8) {
@@ -158,53 +166,20 @@ struct V19RoomTicket: View {
             .frame(height: 33)
         }
         .padding(.horizontal, 16)
-        .padding(.top, 17)
-        .frame(height: 155, alignment: .top)
+        .padding(.top, 16)
+        .frame(height: Self.card, alignment: .top)
         .background(alignment: .top) {
-            // The tear line and its two holes sit 89 down.
+            // The tear line and its two holes sit 93 down.
             V19Ticket(inset: 0.5, below: 66).stroke(V19.border, lineWidth: 1).opacity(bare ? 0 : 1)
                 .overlay(alignment: .top) {
                     // Where the ticket tears: dashed, like the ticket after paying.
-                    StayDash().stroke(V19.border, style: StrokeStyle(lineWidth: 1, dash: [4, 4])).frame(height: 1).padding(.horizontal, 16).offset(y: 88.5)
+                    StayDash().stroke(V19.border, style: StrokeStyle(lineWidth: 1, dash: [4, 4])).frame(height: 1).padding(.horizontal, 16).offset(y: 92.5)
                 }
                 .accessibilityHidden(true)
         }
         // Half on the card, half below it, so the next card starts 16 under the button.
         .overlay(alignment: .bottom) { change.offset(y: 16) }
         .padding(.bottom, 16)
-    }
-
-    private func lines(_ name: String, _ facts: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(name).foregroundStyle(V19.value).frame(height: Sauce.line(12))
-            Text(facts).foregroundStyle(V19.grey).frame(height: Sauce.line(12))
-        }
-        .font(.sauce(size: 12))
-    }
-
-    /// Sits on the card's bottom edge and opens the room page.
-    private var change: some View {
-        Button { Haptics.tap(); nav.goSheet(1) } label: {
-            HStack(spacing: 4) {
-                Text("Change").font(.sauce(size: 14, weight: .medium)).fixedSize()
-                Path { p in
-                    p.move(to: CGPoint(x: 4.5, y: 2.5))
-                    p.addLine(to: CGPoint(x: 8, y: 6))
-                    p.addLine(to: CGPoint(x: 4.5, y: 9.5))
-                }
-                .stroke(V19.ink, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
-                .frame(width: 12, height: 12)
-            }
-            .foregroundStyle(V19.ink)
-            .padding(.leading, 16).padding(.trailing, 12)
-            .frame(height: 32)
-            .background(Color.white, in: Capsule())
-            .overlay(Capsule().strokeBorder(V19.border, lineWidth: 1))
-            // 44 to tap.
-            .contentShape(Rectangle().inset(by: -6))
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityLabel("Change the room or dates")
     }
 
     private func day(_ date: String, _ label: String, _ side: HorizontalAlignment) -> some View {
@@ -214,6 +189,31 @@ struct V19RoomTicket: View {
         }
         .fixedSize()
         .accessibilityElement(children: .combine)
+    }
+
+    /// Sits on the card's bottom edge and opens the room page.
+    private var change: some View {
+        Button { Haptics.tap(); nav.goSheet(1) } label: {
+            HStack(spacing: 4) {
+                Text("Change").font(.sauce(size: 14, weight: .semibold)).fixedSize()
+                Path { p in
+                    p.move(to: CGPoint(x: 4.5, y: 2.5))
+                    p.addLine(to: CGPoint(x: 8, y: 6))
+                    p.addLine(to: CGPoint(x: 4.5, y: 9.5))
+                }
+                .stroke(V19.link, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+                .frame(width: 12, height: 12)
+            }
+            .foregroundStyle(V19.link)
+            .padding(.leading, 16).padding(.trailing, 12)
+            .frame(height: 32)
+            .background(Color.white, in: Capsule())
+            .overlay(Capsule().strokeBorder(Color(hex: 0xF5A9B5), lineWidth: 1))
+            // 44 to tap.
+            .contentShape(Rectangle().inset(by: -6))
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel("Change the room or dates")
     }
 }
 
@@ -476,41 +476,50 @@ struct SheetHead: View {
 
 // MARK: - Amber Guarantee
 
-/// Amber's own guarantee: an ivory envelope closed with a real gold seal. A soft light passes over it once.
+/// Amber's own guarantee: a white envelope closed with gold sealing wax, and what it promises on a white strip below.
 struct V19Guarantee: View {
     @Environment(\.accessibilityReduceMotion) private var calm
-    @State private var passed = false
+    @State private var settled = false
+    private let gold = Color(hex: 0xB5823A)
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Image("GuaranteeLogoDeep").resizable().scaledToFit().frame(width: 94, height: 32)
-            Text("Lowest price · Verified · 24/7 help").font(.sauce(size: 12, weight: .medium)).foregroundStyle(Color(hex: 0x5B4A33))
-                .lineLimit(1).minimumScaleFactor(0.85)
-        }
-        .padding(.leading, 20)
-        .padding(.trailing, 112)
-        .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112, alignment: .leading)
-        // The picture is wider than the card, so the seal keeps its place on the right on every phone.
-        .background(alignment: .trailing) {
-            Image("GuaranteeSeal").resizable().frame(width: 460, height: 112)
-                .overlay {
-                    LinearGradient(colors: [.white.opacity(0), .white.opacity(0.5), .white.opacity(0)], startPoint: .leading, endPoint: .trailing)
-                        .frame(width: 120, height: 180).rotationEffect(.degrees(14))
-                        .offset(x: passed ? 320 : -320)
-                        .blendMode(.softLight)
+        VStack(spacing: 0) {
+            Image("GuaranteeLogoDeep").resizable().scaledToFit().frame(width: 117, height: 40)
+                .padding(.leading, 18)
+                .frame(maxWidth: .infinity, minHeight: 84, maxHeight: 84, alignment: .leading)
+                // The picture is wider than the card, so the seal keeps its size and its place on the right on every phone.
+                .background(alignment: .trailing) {
+                    Image("GuaranteeEnvelope").resizable().frame(width: 460, height: 84)
+                        .scaleEffect(settled || calm ? 1 : 1.04, anchor: UnitPoint(x: 0.86, y: 0.5))
                 }
-                .compositingGroup()
+                .clipped()
+            HStack(spacing: 0) {
+                promise("tag", "Lowest price")
+                Spacer(minLength: 8)
+                promise("shield-check", "Verified")
+                Spacer(minLength: 8)
+                promise("headphones", "24/7 help")
+            }
+            .padding(.horizontal, 18)
+            .frame(height: 36)
+            .background(Color.white)
+            .overlay(alignment: .top) { Rectangle().fill(gold.opacity(0.22)).frame(height: 1) }
         }
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color(hex: 0x3C2A10).opacity(0.12), lineWidth: 1)
-        }
+        .overlay { RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(gold.opacity(0.26), lineWidth: 1) }
         .onAppear {
             guard !calm else { return }
-            withAnimation(.timingCurve(0.45, 0.05, 0.35, 1, duration: 2.2).delay(0.4)) { passed = true }
+            withAnimation(.timingCurve(0.2, 0.7, 0.2, 1, duration: 1.4).delay(0.2)) { settled = true }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Amber Guarantee. Lowest price, verified, 24/7 help.")
+    }
+
+    private func promise(_ icon: String, _ words: String) -> some View {
+        HStack(spacing: 6) {
+            Pika(icon, 16).foregroundStyle(gold)
+            Text(words).font(.sauce(size: 14, weight: .medium)).foregroundStyle(V19.ink).lineLimit(1).minimumScaleFactor(0.85)
+        }
     }
 }
 

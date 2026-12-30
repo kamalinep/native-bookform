@@ -114,9 +114,21 @@
 .lvc>button:last-child{display:block;width:100%;height:48px;margin-top:4px;font-size:14px;line-height:17px;font-weight:600;color:#4B5563;text-align:center}
 .lvc>button:last-child:active{color:#111928}
 /* ---- Amber Guarantee: an ivory envelope closed with a real gold seal */
-.gu{height:112px;padding:26px 20px;border:0;background:#EFEBE3 url(../img/guarantee-seal.jpg) 100% 0/460px 112px no-repeat}
+.gu{border:0}
 .gu:after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(60,42,16,.12)}
 .gu svg{display:block;width:94px;height:32px}
 .gu p{margin-top:12px;font-weight:500;color:#5B4A33;white-space:nowrap}
 /* ---- no grey handle on the sheets any more; its room stays, so nothing moves */
 .gb,.eh .gb{background:none}
+/* ---- the stay card: the ticket, its top part with the bigger photo and a plain star */
+.tc{height:160px}
+.tc>img{width:60px;height:60px;border-radius:10px}
+.tc h3{left:87px}.tc p{left:87px;top:39px;line-height:14px}.tc p em{display:flex;align-items:center;margin-top:4px;font-style:normal;color:#1F2A37}.tc p em svg{margin:0 3px 0 10px}.tc p em b{font-weight:500}.tc p br{display:none}
+.tc>u{top:91px}.ho{top:83px}.dt{top:105px}.dm{top:126px}
+.cg{width:96px;margin-left:-48px;border-color:#F5A9B5;color:#ED3A56;font-weight:600;gap:4px}.cg svg{stroke:#ED3A56}.cg svg path{stroke:#ED3A56}
+/* ---- Amber Guarantee, "Smooth paper, satin wax", logo left, seal right */
+.gu{height:120px;padding:0;background:#fff}
+.gu:after{box-shadow:inset 0 0 0 1px rgba(181,130,58,.26);z-index:3}
+.gu .env{position:relative;height:84px;overflow:hidden;background:#F6F1E8}.gu .env i{position:absolute;inset:0;background:url(../img/guarantee-envelope.jpg) 100% 0/460px 84px no-repeat}.gu .env img{position:absolute;right:auto;left:18px;top:22px;width:117px;height:40px}
+.gu .ro{position:relative;z-index:2;height:36px;margin:0;padding:0 18px;list-style:none;display:flex;align-items:center;justify-content:space-between;box-shadow:0 -1px 0 rgba(181,130,58,.22);font-size:14px;line-height:17px;font-weight:500;color:#1F2A37}.gu .ro li{display:flex;align-items:center;gap:6px;white-space:nowrap}.gu .ro svg{width:16px;height:16px;color:#B5823A}
+@media(max-width:359px){.gu .ro{padding:0 12px;font-size:12px}}

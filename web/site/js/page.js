@@ -60,7 +60,7 @@ if (/Android/i.test(navigator.userAgent)) {
 }
 
 // pictures of the later pages are fetched and unpacked before they are needed
-const warm = () => ['room-deluxe1.jpg', 'room-deluxe2.jpg', 'room-bronze.jpg', 'room-gold.jpg', 'stone.jpg', 'coin.png', 'guarantee-seal.jpg', 'pass-navy.png', 'done-door.jpg', 'done-tag.webp'].reduce((p, f) => p.then(() => { const i = new Image(); i.src = 'img/' + f; warm.kept.push(i); return i.decode().catch(() => 0); }), Promise.resolve());
+const warm = () => ['room-deluxe1.jpg', 'room-deluxe2.jpg', 'room-bronze.jpg', 'room-gold.jpg', 'stone.jpg', 'coin.png', 'guarantee-envelope.jpg', 'pass-navy.png', 'done-door.jpg', 'done-tag.webp'].reduce((p, f) => p.then(() => { const i = new Image(); i.src = 'img/' + f; warm.kept.push(i); return i.decode().catch(() => 0); }), Promise.resolve());
 warm.kept = [];
 addEventListener('load', () => setTimeout(warm, 400));
 
