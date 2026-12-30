@@ -1,0 +1,113 @@
+/* the final look of 2026-12-30 */
+/* ---- top: plain, 76 high on the form, 68 where the bar is white */
+:root{--tb:calc(var(--nt) + 76px)}
+.vp{top:calc(var(--nt) + 68px)}
+.t{top:76px;color:#111928!important}
+.cty{background:#F9FAFB;bottom:0}
+.tp b,.nv b,.hh b,.eh b,.enq h2,.x-s h2,.tc h3,.cd h3,.pb h3,.mo h4,.o-h,.o-p>b{color:#111928}
+.tp>div.y{height:76px}
+.tp>div.z{height:68px}
+.tp button.re,.tp button.edi{top:calc(var(--nt) + 18px)}
+.tp button.re{transition:top .3s cubic-bezier(.32,.72,0,1)}
+.end .tp button.re{top:calc(var(--nt) + 14px)}
+.nv{height:calc(var(--nt) + 68px);padding:calc(var(--nt) + 15px) 0 0}
+.nv button{top:calc(var(--nt) + 14px)}
+.r-s{top:calc(var(--nt) + 68px)}
+/* the bar starts under the clock's strip */
+.tp{padding-top:var(--nt)}
+.tp>div.z{inset:var(--nt) 0 auto}
+/* ---- the pills and what they lie on */
+.pk{height:68px;padding:14px 16px;border-radius:0}
+.gl{height:68px;box-shadow:0 2px 4px rgba(40,58,110,.03)}
+.gl i{border-radius:0}
+.gl .bl{display:none}
+.vl2{background:linear-gradient(90deg,rgba(40,58,110,.02),rgba(40,58,110,0) 14px,rgba(40,58,110,0) calc(100% - 14px),rgba(40,58,110,.02)),linear-gradient(#fff,#FDFDFF 11%,#F7F8FC 22%,#F4F5F9 33%,#F3F4F8 44%,#F5F6FA 56%,#F7F8FC 67%,#F9FAFE 78%,#FCFDFE 89%,#fff)}
+.rim{box-shadow:inset 0 1px 0 #fff}
+.gl:before,.gl:after{display:none}
+.p{transition:transform .2s cubic-bezier(.32,.72,0,1)}
+.p:active{transform:scale(.97)}
+.pk .p .n{color:#6F7785;font-weight:500}
+.pk .p .d{color:#111928;font-weight:500}
+.pk .p .o{color:#ED3A56;font-weight:600}
+.p .dn{box-shadow:inset 0 0 0 1px #B9C0CB}
+.pk .p>.on{background:#fff;box-shadow:inset 0 0 0 1px #F5A9B5}
+/* ---- progress in five steps */
+.ln{background:#E1E4E9;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc((100% - 20px)/5),transparent 0 calc((100% - 20px)/5 + 5px));mask:repeating-linear-gradient(90deg,#000 0 calc((100% - 20px)/5),transparent 0 calc((100% - 20px)/5 + 5px))}
+.ln i{width:20%;transition:width .6s cubic-bezier(.32,.72,0,1)}
+/* ---- the price and its arrow */
+.pr>.m{cursor:pointer}
+.pr>.m svg{display:inline-block;margin-left:4px;vertical-align:-3px}
+[data-at=room] .pr>.m{cursor:default}
+[data-at=room] .pr>.m svg{display:none}
+.pb.bil{padding:4px 16px 24px;border:0;border-radius:0}
+/* ---- every sheet: a cross of frosted glass over its middle, 16 above */
+.fx{position:absolute;z-index:2;left:50%;top:-60px;display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;padding:0;border-radius:22px;background:linear-gradient(rgba(255,255,255,.56),rgba(255,255,255,.42));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);transition:transform .16s ease-out,opacity .16s ease-out}
+.fx:active{transform:scale(.94)}
+.sx,.es,.q-s{overflow:visible}
+.sb2{overflow:hidden}
+.sx,.es,.q-s,.o-i,.x-s{transform:translate3d(0,calc(100% + 64px),0)}
+.q-s{max-height:calc(100% - 64px - max(16px,var(--nt)))}
+.enq.gr .fx{opacity:0}
+.sx.tall .ol.lg{height:calc(var(--H,700px) - 200px - max(16px,var(--nt)))}
+.x-s h2{right:16px}
+/* ---- update: grey until something is different */
+.eb .go{transition:transform .16s ease-out}
+.eb .go:before{content:'';position:absolute;inset:0;background:#D1D5DB;opacity:0;transition:opacity .24s ease-out}
+.eb .go span{position:relative}
+.eb .go.dis{cursor:default;transform:none}
+.eb .go.dis:before{opacity:1}
+/* ---- the number in a box of its own */
+.fd.mb,.fd.mb.bad{background:none;box-shadow:none}
+.mb:before{content:'';position:absolute;inset:0 0 0 120px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--fd);transition:box-shadow .24s ease-out}
+.mb.bad:before{box-shadow:inset 0 0 0 1px #D9776E}
+.mb .c1{position:absolute;left:0;top:0;width:104px;height:56px;padding:0 10px 0 12px;border:1px solid var(--fd);border-radius:12px;background:#fff}
+.mb .lb,.mb .vl{left:136px}
+.mb .er{left:120px;max-width:calc(100% - 120px)}
+.two{place-items:center}
+/* ---- the passport button */
+.sc{display:block;height:52px;background:#fff;box-shadow:inset 0 0 0 1px #DDE1E6;transition:transform .2s cubic-bezier(.32,.72,.24,1)}
+.sc:active{background:#fff;transform:scale(.988)}
+.sc .sa,.sc .sf{font-size:14px;line-height:17px;font-weight:500}
+.sc .sa{padding:0 0 0 48px;color:#1F2A37}
+.sc .sf{padding:0 16px 0 64px;color:#111928}
+.bk1{position:absolute;left:calc((100% - var(--sw,216px))/2);top:8px;width:36px;height:36px;transition:left .5s cubic-bezier(.32,.72,.24,1)}
+.bk1 svg{display:block;width:36px;height:36px}
+.bk1 img{position:absolute;left:0;right:0;top:4px;height:28px;margin:0 auto}
+.dn2 .bk1{left:16px}
+.sln{position:absolute;left:4px;right:4px;top:3px;bottom:3px;overflow:hidden;border-radius:3px;opacity:0;pointer-events:none}
+.sln b{position:absolute;left:0;right:0;top:0;height:1.5px;border-radius:1px;background:#F2607D;box-shadow:0 0 4px 1px rgba(242,96,125,.35)}
+.sln b:before,.sln b:after{content:'';position:absolute;left:0;right:0;height:11px;opacity:0}
+.sln b:before{bottom:1px;background:linear-gradient(rgba(242,96,125,0),rgba(255,170,186,.55))}
+.sln b:after{top:1px;background:linear-gradient(rgba(255,170,186,.55),rgba(242,96,125,0))}
+.bmg .sln{animation:bmon 1.9s linear both}
+.bmg .sln b{animation:bmrun 1.9s both}
+.bmg .sln b:before{animation:bmdn 1.9s linear both}
+.bmg .sln b:after{animation:bmup 1.9s linear both}
+@keyframes bmon{0%{opacity:0}8%,90%{opacity:1}100%{opacity:0}}
+@keyframes bmrun{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.45,.05,.4,1)}50%{transform:translateY(28.5px);animation-timing-function:cubic-bezier(.45,.05,.4,1)}100%{transform:translateY(0)}}
+@keyframes bmdn{0%,6%{opacity:0}16%,38%{opacity:1}50%,100%{opacity:0}}
+@keyframes bmup{0%,50%{opacity:0}66%,86%{opacity:1}96%,100%{opacity:0}}
+.or:before{background:linear-gradient(90deg,rgba(229,231,235,0),#E5E7EB)}
+.or:after{background:linear-gradient(90deg,#E5E7EB,rgba(229,231,235,0))}
+/* ---- small things */
+.rp{text-decoration:underline;text-underline-offset:2px}
+.op u:empty{display:none}
+.rw .pn{top:21px;width:18px;height:18px}
+.o-p>button{border:1px solid #F5A9B5;border-radius:12px;color:#E63B63}
+/* ---- before they leave */
+.lv0{position:absolute;inset:0;z-index:17;visibility:hidden;pointer-events:none;transition:visibility 0s .24s}
+.lv0>i{position:absolute;inset:0;background:rgba(17,24,39,.48);opacity:0;transition:opacity .22s ease-out}
+.lvc{position:absolute;left:16px;right:16px;top:50%;max-width:400px;margin:0 auto;padding:24px 24px 8px;border-radius:24px;background:#fff;text-align:center;opacity:0;transform:translateY(-50%) scale(.94);transition:opacity .18s ease-out,transform .22s ease-out}
+.lvo .lv0{visibility:visible;pointer-events:auto;transition:none}
+.lvo .lv0>i{opacity:1}
+.lvo .lvc{opacity:1;transform:translateY(-50%);transition:opacity .2s ease-out,transform .44s cubic-bezier(.3,1.25,.5,1)}
+.lvc>b{display:block;font-size:20px;line-height:24px;font-weight:600;color:#111928}
+.lvc>p{margin-top:8px;font-size:14px;line-height:17px;color:var(--grey)}
+.lvc .go{width:100%;margin-top:24px}
+.lvc>button:last-child{display:block;width:100%;height:48px;margin-top:4px;font-size:14px;line-height:17px;font-weight:600;color:#4B5563;text-align:center}
+.lvc>button:last-child:active{color:#111928}
+/* ---- Amber Guarantee: an ivory envelope closed with a real gold seal */
+.gu{height:112px;padding:26px 20px;border:0;background:#EFEBE3 url(../img/guarantee-seal.jpg) 100% 0/460px 112px no-repeat}
+.gu:after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(60,42,16,.12)}
+.gu svg{display:block;width:94px;height:32px}
+.gu p{margin-top:12px;font-weight:500;color:#5B4A33;white-space:nowrap}

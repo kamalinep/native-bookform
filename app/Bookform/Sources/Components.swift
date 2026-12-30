@@ -103,22 +103,75 @@ extension View {
                 .offset(y: -SheetCross.room)
         }
     }
-    /// The same for a system sheet, which can't draw outside itself: its own top stays clear for the cross, and the white starts below.
+    /// The same for a system sheet. It can't draw outside itself, so the cross rides in the space the sheet lies in.
     func crossOnSystemSheet(close: @escaping () -> Void) -> some View {
-        self
-            .clipShape(UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous))
-            .background {
-                UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous).fill(Color.white)
-                    .ignoresSafeArea(edges: .bottom)
-            }
-            .overlay(alignment: .top) {
-                Capsule().fill(Color(hex: 0xD1D5DB)).frame(width: 36, height: 4).padding(.top, 8).accessibilityHidden(true)
-            }
-            .crossAbove(close: close)
-            .padding(.top, SheetCross.room)
-            .background { Color.clear.contentShape(Rectangle()).onTapGesture(perform: close).ignoresSafeArea() }
-            .presentationDragIndicator(.hidden)
-            .presentationBackground(.clear)
+        background { CrossRider(close: close).frame(width: 0, height: 0).accessibilityHidden(true) }
+            .presentationDragIndicator(.visible)
+            .presentationBackground(Color.white)
+    }
+}
+
+/// As tall as a list can be with the cross still free above it.
+struct UnderCross: CustomPresentationDetent {
+    static func height(in context: Context) -> CGFloat? { context.maxDetentValue - SheetCross.room }
+}
+
+/// Follows a system sheet frame by frame and keeps the cross 16 above it, also while it rises, is dragged and goes.
+struct CrossRider: UIViewControllerRepresentable {
+    let close: () -> Void
+    func makeUIViewController(context: Context) -> Rider { Rider(close: close) }
+    func updateUIViewController(_ rider: Rider, context: Context) {}
+    static func dismantleUIViewController(_ rider: Rider, coordinator: ()) { rider.leave() }
+
+    final class Rider: UIViewController {
+        private let cross: UIHostingController<SheetCross>
+        private var link: CADisplayLink?
+        private weak var sheet: UIView?
+        private weak var space: UIView?
+
+        init(close: @escaping () -> Void) {
+            cross = UIHostingController(rootView: SheetCross(close: close))
+            super.init(nibName: nil, bundle: nil)
+            cross.view.backgroundColor = .clear
+            cross.safeAreaRegions = []
+        }
+        required init?(coder: NSCoder) { fatalError() }
+
+        override func viewIsAppearing(_ animated: Bool) { super.viewIsAppearing(animated); ride() }
+        override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); ride() }
+        override func viewDidDisappear(_ animated: Bool) { super.viewDidDisappear(animated); leave() }
+
+        private func ride() {
+            guard link == nil else { return }
+            var top: UIViewController = self
+            while let above = top.parent { top = above }
+            guard let own = top.presentationController, let space = own.containerView, let sheet = own.presentedView else { return }
+            self.sheet = sheet; self.space = space
+            cross.view.frame = CGRect(x: 0, y: 0, width: SheetCross.size + 12, height: SheetCross.size + 12)
+            space.addSubview(cross.view)
+            let link = CADisplayLink(target: Follow(self), selector: #selector(Follow.tick))
+            link.add(to: .main, forMode: .common)
+            self.link = link
+            place()
+        }
+        fileprivate func place() {
+            guard let sheet, let space, sheet.window != nil else { return }
+            let now = sheet.layer.presentation() ?? sheet.layer, room = space.layer.presentation() ?? space.layer
+            let y = room.convert(CGPoint(x: 0, y: now.bounds.minY), from: now).y - SheetCross.room + SheetCross.size / 2
+            cross.view.center = CGPoint(x: space.bounds.midX, y: y)
+            // It goes when there is no room left for it above the sheet.
+            let free = y - SheetCross.size / 2 >= space.safeAreaInsets.top - 14
+            if (cross.view.alpha == 1) != free { cross.view.alpha = free ? 1 : 0 }
+            cross.view.isUserInteractionEnabled = free
+        }
+        func leave() { link?.invalidate(); link = nil; cross.view.removeFromSuperview() }
+    }
+
+    /// Holds the rider loosely, so a closed sheet is let go.
+    final class Follow: NSObject {
+        weak var rider: Rider?
+        init(_ rider: Rider) { self.rider = rider }
+        @objc func tick(_ link: CADisplayLink) { if let rider { rider.place() } else { link.invalidate() } }
     }
 }
 
@@ -1115,9 +1168,9 @@ struct OptionSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
         }
         .crossOnSystemSheet { dismiss() }
-        .presentationDetents(searchable && !folding ? [.large] : [.medium, .large], selection: $height)
-        .onAppear { if searchable, !folding { height = .large } }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in if searchable { height = .large } }
+        .presentationDetents(searchable && !folding ? [.custom(UnderCross.self)] : [.medium, .custom(UnderCross.self)], selection: $height)
+        .onAppear { if searchable, !folding { height = .custom(UnderCross.self) } }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in if searchable { height = .custom(UnderCross.self) } }
     }
 
     @ViewBuilder var list: some View {
@@ -1198,7 +1251,7 @@ struct DialSheet: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .crossOnSystemSheet { dismiss() }
-        .presentationDetents([.large])
+        .presentationDetents([.custom(UnderCross.self)])
     }
 }
 
@@ -1238,7 +1291,7 @@ struct DateSheet: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .crossOnSystemSheet { dismiss() }
-        .presentationDetents([.height(320 + SheetCross.room)])
+        .presentationDetents([.height(320)])
     }
 }
 

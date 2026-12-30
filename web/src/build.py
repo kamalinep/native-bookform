@@ -179,6 +179,7 @@ nd("$$('span',fl).forEach(s=>s.classList.toggle('y',s.dataset.i===say));","const
 nd("say==='ar'?'Go to the next part'","nm?'Check your details':say==='ar'?'Go to the next part'")
 nd(":[(W-48)/2,48,66];",":nm?[(W-196)/2,196,66]:[(W-48)/2,48,66];")
 nd("if(who===1){if(m.hidden)grow(4,true);","if(who===1){face();if(m.hidden)grow(4,true);")
+exec(open(W+'final.py').read())
 open(S+'js/form.js','w').write(js)
 open(S+'js/rooms.js','w').write(open(W+'rooms.js').read());open(S+'js/done.js','w').write(open(W+'done.js').read())
 # ---- styles: each part of the page keeps to itself
@@ -216,7 +217,10 @@ raw=re.sub(r'body\{[^}]*\}','',raw,count=0)
 raw=re.sub(r'@media\(max-width:\d+px\)\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}','',raw)
 c7=open(P+'share/src/after-card.css').read()  # kept here, already scoped
 assert 'data:' not in raw and 'data:' not in c7
-open(S+'css/form.css','w').write(scope(raw,'.eng')+'\n'+scope(open(W+'form.css').read(),'.eng')+'\n'+scope(open(W+'extra.css').read(),'.eng'))
+open(S+'css/form.css','w').write(scope(raw,'.eng')+'\n'+scope(open(W+'form.css').read(),'.eng')+'\n'+scope(open(W+'extra.css').read(),'.eng')+'\n'+scope(open(W+'final.css').read(),'.eng'))
+_c=open(S+'css/form.css').read()
+for a,b in (('#12A150','#0E9F6E'),('#166534','#0E9F6E'),('#E4F5EB','#DEF7EC'),('#E6F6EC','#DEF7EC'),('#D6EFE0','#CBEFDE'),('#A8D5BA','#9ADCC2'),('#1E9A5A','#0E9F6E'),('#057A55','#0E9F6E')):_c=_c.replace(a,b)
+open(S+'css/form.css','w').write(_c)
 open(S+'css/done.css','w').write(c7+scope(open(W+'done.css').read(),'.after'))
 open(S+'index.html','w').write(open(W+'index.html').read())
 import os

@@ -26,7 +26,7 @@ const make = i => forms[i] ||= bookform(phones[i], phones[i].dataset.mode);
 const form = i => { make(i); return phones[i]._t; };
 
 // the little tab shows its name on the property page and keeps to the edge everywhere else
-const at = () => { const h = phones[shown].querySelector('.ph').classList; flo.classList.toggle('out', phones[shown]._t.at() === 'prop'); flo.classList.toggle('away', ['kon', 'son', 'eon'].some(c => h.contains(c))); };
+const at = () => { const h = phones[shown].querySelector('.ph').classList; flo.classList.toggle('out', phones[shown]._t.at() === 'prop'); flo.classList.toggle('away', ['kon', 'son', 'eon', 'lvo'].some(c => h.contains(c))); };
 const watch = i => new MutationObserver(at).observe(phones[i].querySelector('.ph'), { attributes: true, attributeFilter: ['data-at', 'class'] });
 
 const show = i => {
@@ -60,7 +60,7 @@ if (/Android/i.test(navigator.userAgent)) {
 }
 
 // pictures of the later pages are fetched and unpacked before they are needed
-const warm = () => ['room-deluxe1.jpg', 'room-deluxe2.jpg', 'room-bronze.jpg', 'room-gold.jpg', 'stone.jpg', 'coin.png', 'shield.png', 'done-door.jpg', 'done-tag.webp'].reduce((p, f) => p.then(() => { const i = new Image(); i.src = 'img/' + f; warm.kept.push(i); return i.decode().catch(() => 0); }), Promise.resolve());
+const warm = () => ['room-deluxe1.jpg', 'room-deluxe2.jpg', 'room-bronze.jpg', 'room-gold.jpg', 'stone.jpg', 'coin.png', 'guarantee-seal.jpg', 'pass-navy.png', 'done-door.jpg', 'done-tag.webp'].reduce((p, f) => p.then(() => { const i = new Image(); i.src = 'img/' + f; warm.kept.push(i); return i.decode().catch(() => 0); }), Promise.resolve());
 warm.kept = [];
 addEventListener('load', () => setTimeout(warm, 400));
 

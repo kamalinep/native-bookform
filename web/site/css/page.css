@@ -12,7 +12,7 @@ header p { margin-top: 2px; font-size: 12px; line-height: 16px; color: #4B5563; 
 .again:active { background: #EBEEF2; }
 main { position: relative; flex: 1; min-height: 0; }
 .device { position: absolute; left: 50%; top: 4px; width: 426px; height: 898px; border-radius: 67px; background: #0C0E12; box-shadow: inset 0 0 0 1.5px #555B66, 0 0 0 2px #8B919C, 0 0 0 3px #5B616C, 0 24px 48px -12px rgba(31, 42, 55, .28); transform-origin: 0 0; }
-.k { position: absolute; width: 4px; border-radius: 2px 0 0 2px; background: #6C727D; left: -6px; }
+i.k { position: absolute; width: 4px; border-radius: 2px 0 0 2px; background: #6C727D; left: -6px; }
 .k1 { top: 168px; height: 32px; } .k2 { top: 232px; height: 62px; } .k3 { top: 310px; height: 62px; }
 .k4 { left: auto; right: -6px; top: 262px; height: 100px; border-radius: 0 2px 2px 0; }
 .screen { position: absolute; left: 12px; top: 12px; width: 402px; height: 874px; border-radius: 55px; overflow: hidden; background: #fff; isolation: isolate; }
@@ -28,9 +28,9 @@ main { position: relative; flex: 1; min-height: 0; }
 body, .screen, .phone, .phone .eng, .phone .eng .ph, .phone .eng .o-all, .phone .eng .x-all, .phone .eng .ho, .after .ph { overflow: clip; }
 .after { position: absolute; inset: 0; z-index: 20; background: #fff; opacity: 0; visibility: hidden; transition: opacity .3s ease-out, visibility 0s .3s; }
 .after.y { opacity: 1; visibility: visible; transition: opacity .36s ease-out; }
-/* the iPhone's own numbers: the clock's strip is 62, the page's name stands in the middle of the 68 under it, the pills 80 */
+/* the iPhone's own numbers: the clock's strip is 62, the page's name stands in the middle of the 76 (68 where the bar is white) under it */
 @media (min-width: 601px), (not (pointer: coarse)) {
-  .phone .eng { --tb: calc(var(--sb) + 62px); }
+  .phone { --nt: 62px; }
   .phone .eng .sb { height: 62px; padding-top: 4px; }
   .phone .eng .o-h { height: 130px; padding-top: 62px; }
   .phone .eng .q-f { padding-bottom: 6px; }
@@ -48,10 +48,10 @@ body, .screen, .phone, .phone .eng, .phone .eng .ph, .phone .eng .o-all, .phone 
 .flo { display: none; }
 @media (max-width: 600px) and (pointer: coarse) {
   html, body { background: #fff; }
-  header, .k, .isl, .home { display: none; }
+  header, i.k, .isl, .home { display: none; }
   .device { inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; background: #fff; box-shadow: none; }
   .screen { inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; }
-  .phone { --sb: env(safe-area-inset-top, 0px); --bb: env(safe-area-inset-bottom, 0px); }
+  .phone { --sb: env(safe-area-inset-top, 0px); --bb: env(safe-area-inset-bottom, 0px); --nt: env(safe-area-inset-top, 0px); }
   .phone .im1 { margin-top: -10.5%; }
   .phone .sb { display: none; }
   .flo { position: fixed; z-index: 90; right: 0; top: 74%; display: block; touch-action: none; -webkit-user-select: none; user-select: none; transition: top .42s cubic-bezier(.32, .72, 0, 1); }

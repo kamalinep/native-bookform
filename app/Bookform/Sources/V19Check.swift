@@ -479,25 +479,38 @@ struct SheetHead: View {
 
 // MARK: - Amber Guarantee
 
-/// Amber's own guarantee, with one small brushed-gold shield.
+/// Amber's own guarantee: an ivory envelope closed with a real gold seal. A soft light passes over it once.
 struct V19Guarantee: View {
+    @Environment(\.accessibilityReduceMotion) private var calm
+    @State private var passed = false
+
     var body: some View {
-        HStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 10) {
-                Image("GuaranteeLogo").resizable().scaledToFit().frame(width: 82, height: 28)
-                Text("Lowest price · Verified · 24/7 help").font(.sauce(size: 12)).foregroundStyle(V19.value)
-                    .lineLimit(1).minimumScaleFactor(0.85)
-            }
-            Spacer(minLength: 0)
-            V19ShieldArt()
+        VStack(alignment: .leading, spacing: 12) {
+            Image("GuaranteeLogoDeep").resizable().scaledToFit().frame(width: 94, height: 32)
+            Text("Lowest price · Verified · 24/7 help").font(.sauce(size: 12, weight: .medium)).foregroundStyle(Color(hex: 0x5B4A33))
+                .lineLimit(1).minimumScaleFactor(0.85)
         }
-        .padding(.leading, 16)
-        .frame(height: 96)
-        .background(LinearGradient(colors: [Color(hex: 0xFFFEFB), Color(hex: 0xFFF7E6), Color(hex: 0xFBE8C0)], startPoint: .topLeading, endPoint: .trailing))
+        .padding(.leading, 20)
+        .padding(.trailing, 112)
+        .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112, alignment: .leading)
+        // The picture is wider than the card, so the seal keeps its place on the right on every phone.
+        .background(alignment: .trailing) {
+            Image("GuaranteeSeal").resizable().frame(width: 460, height: 112)
+                .overlay {
+                    LinearGradient(colors: [.white.opacity(0), .white.opacity(0.5), .white.opacity(0)], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: 120, height: 180).rotationEffect(.degrees(14))
+                        .offset(x: passed ? 320 : -320)
+                        .blendMode(.softLight)
+                }
+                .compositingGroup()
+        }
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(LinearGradient(colors: [Color(hex: 0xF3E7CD), Color(hex: 0xEBD4A2)], startPoint: .leading, endPoint: .trailing), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color(hex: 0x3C2A10).opacity(0.12), lineWidth: 1)
+        }
+        .onAppear {
+            guard !calm else { return }
+            withAnimation(.timingCurve(0.45, 0.05, 0.35, 1, duration: 2.2).delay(0.4)) { passed = true }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Amber Guarantee. Lowest price, verified, 24/7 help.")
