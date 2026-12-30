@@ -1,0 +1,6 @@
+# The app is Swift. The pages below are design previews and the web copy for sharing, so GitHub leaves them out of the language bar.
+previews/** linguist-documentation
+app/previews/** linguist-documentation
+web/** linguist-vendored
+figma-font-plugin/** linguist-vendored
+earlier/** linguist-documentation

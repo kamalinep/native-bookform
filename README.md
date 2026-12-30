@@ -1,6 +1,6 @@
 # Native bookform
 
-Amber's booking form, redesigned as a native app. A clickable prototype: names, prices and dates are samples, and nothing is sent, saved or charged.
+Amber's booking form, redesigned as a native iPhone app, written in Swift (SwiftUI). A clickable prototype: names, prices and dates are samples, and nothing is sent, saved or charged.
 
 There are two versions, and the app switches between them with the small button on the right edge.
 
